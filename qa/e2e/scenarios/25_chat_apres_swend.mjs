@@ -27,7 +27,7 @@ const nonLus = async (nom, id) => {
 async function ouvrirLien(a, url) {
   await a.page.goto(url, { waitUntil: 'load' });
   await a.activerAccessibilite();
-  await a.page.getByRole('textbox').first().waitFor({ timeout: 15000 });
+  await a.champ().first().waitFor({ timeout: 15000 });
   await a.remplirConnexion();
   await a.cliquer('Se connecter');
   await a.attendreCalme();
@@ -170,7 +170,7 @@ export default {
       await ouvrirLien(sylvain, `${config.appUrl}/?chat_apres=${id}`);
       await ex.verifierTexte(sylvain, "Cette conversation n'est plus accessible.", 'Sylvain : message propre, pas d\'erreur');
       await ex.verifier('Sylvain : aucune zone de saisie',
-        async () => (await sylvain.page.getByRole('textbox', { name: 'Écrire un message…' }).count()) === 0);
+        async () => (await sylvain.champ('Écrire un message…').count()) === 0);
     });
 
     await ex.etape('Aucun numéro inutile dans les réponses réseau (D-024)', async () => {

@@ -79,7 +79,7 @@ export class Acteur {
   }
 
   async seConnecter() {
-    await this.page.getByRole('textbox').first().waitFor({ timeout: DELAI });
+    await this.champ().first().waitFor({ timeout: DELAI });
     await this.remplirConnexion();
     await this.cliquer('Se connecter');
     await this.attendreTexte(`Bonjour ${this.compte.prenom}`);
@@ -90,7 +90,7 @@ export class Acteur {
   // atteint au clavier (Tab), seul moyen fiable avec Flutter 3.50 de quitter
   // le champ email sans y laisser la saisie.
   async remplirConnexion() {
-    await this.saisir(this.page.getByRole('textbox').nth(0), this.compte.email);
+    await this.saisir(this.champ().nth(0), this.compte.email);
     await this.page.waitForTimeout(300);
     await this.page.keyboard.press('Tab');
     await this.page.waitForTimeout(200);
@@ -137,6 +137,13 @@ export class Acteur {
   }
 
   // --- Actions ----------------------------------------------------------------
+  // Champ de saisie par son libellé, via son nœud d'accessibilité seulement :
+  // avec Flutter 3.50, le champ d'édition technique de Flutter
+  // (input.transparentTextEditing) reste dans la page et porte le même nom.
+  champ(nom, { exact = false } = {}) {
+    const tous = nom === undefined ? this.page.getByRole('textbox') : this.page.getByRole('textbox', { name: nom, exact });
+    return tous.and(this.page.locator('[data-semantics-role="text-field"]'));
+  }
   // Clic à la souris au centre du champ plutôt que sur son nœud
   // d'accessibilité : avec Flutter 3.50, cliquer le nœud d'un deuxième champ
   // ne lui donne pas la saisie (le texte part dans le champ précédent).
@@ -163,7 +170,7 @@ export class Acteur {
     }
   }
   async taper(libelle, texte, n = 0) {
-    const champ = this.page.getByRole('textbox', { name: libelle, exact: true }).nth(n);
+    const champ = this.champ(libelle, { exact: true }).nth(n);
     await champ.waitFor({ timeout: DELAI });
     await this.saisir(champ, texte);
     await this.attendreCalme();
