@@ -76,6 +76,7 @@ flutter:
     - assets/images/logo_mains.png
     - assets/images/logo_mains_blanc.png
     - assets/images/logo_swend_wordmark.png
+    - assets/fonts/Caveat-OFL.txt
 
   # Écriture manuscrite de la carte « Maison » (Caveat, SIL OFL 1.1 :
   # assets/fonts/Caveat-OFL.txt). Instance statique graisse 700.
