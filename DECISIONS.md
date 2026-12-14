@@ -852,6 +852,8 @@ Après la publication, Kevin demande de retirer le concept du livre, qui ne rend
 
 Le style « Maison » reste (couverture, rubriques, cartons, typographie, « Bonjour … » manuscrit). La navigation redevient exactement celle d'avant D-028 ; les points de la décision sur le livre, les gestes et la mise en page 70/30 sont caducs. Mise en œuvre : `lib/widgets/carte/livre_carte.dart` et son test supprimés ; `PageCarte` (écran à une colonne) dans `elements_carte.dart`.
 
+QA (14/12, commit `658c636`) : `flutter analyze` sans erreur ni avertissement, Dart 182/0 ; smoke 28/0 ; régression complète : métier 1914/0, E2E 944/0, 34/34 scénarios, du premier coup. Aucune exécution sur la production. Publication : à faire, avec un nouveau Go d'Eliot.
+
 ---
 
 ## Ajouter une décision
