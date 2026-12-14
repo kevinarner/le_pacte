@@ -30,9 +30,9 @@ export default {
 
     await ex.etape('Avant scellement : compteurs et badge', async () => {
       await eliot.accueil();
-      await ex.verifierTexte(eliot, /Mes Swends\s+1 à venir/, 'Eliot : 1 Swend à venir');
+      await ex.verifierTexte(eliot, 'Mes Swends', 'Eliot : 1 Swend à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
       await david.accueil();
-      await ex.verifierTexte(david, /Mes Swends\s+1 à venir\s+1/, 'David : 1 à venir, pastille "1 action"');
+      await ex.verifierTexte(david, /Mes Swends\s+1/, 'David : pastille "1 action" sur « Mes Swends »');
     });
 
     await ex.etape('David répond : date choisie, personnes de confiance, Swend scellé', async () => {
@@ -52,7 +52,7 @@ export default {
         await a.accueil();
         await ex.verifierTexte(a, 'TON PROCHAIN SWEND', `${a.compte.prenom} : "Ton prochain Swend"`);
         await ex.verifierTexte(a, `Avec ${autre}`, `${a.compte.prenom} : prochain Swend "Avec ${autre}"`);
-        await ex.verifierTexte(a, /Mes Swends\s+1 à venir/, `${a.compte.prenom} : 1 Swend à venir`);
+        await ex.verifierTexte(a, 'Mes Swends', `${a.compte.prenom} : 1 Swend à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)`);
       }
     });
 
@@ -78,7 +78,7 @@ export default {
       await A.ouvrirMesSwends(eliot);
       await ex.verifierTexte(eliot, /Swend avec Sylvain Landiech\s+Annulé/, 'Eliot : Swend avec Sylvain "Annulé"');
       await eliot.accueil();
-      await ex.verifierTexte(eliot, /Mes Swends\s+1 à venir/, 'Eliot : le Swend refusé ne compte pas (toujours 1 à venir)');
+      await ex.verifierTexte(eliot, 'Mes Swends', 'Eliot : le Swend refusé ne compte pas (toujours 1 à venir) — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
     });
   },
 };

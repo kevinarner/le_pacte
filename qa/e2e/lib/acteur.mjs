@@ -132,7 +132,9 @@ export class Acteur {
     await this.page.waitForTimeout(150);
   }
   async accueilCharge() {
-    await this.attendreTexte(/Mes Swends\s+\d+ à venir/);
+    // Le menu est là ; les données sont chargées quand plus aucune requête
+    // n'est en cours (le nombre « à venir » n'est plus affiché, D-030).
+    await this.attendreTexte('Mon profil');
     await this.attendreCalme();
   }
 

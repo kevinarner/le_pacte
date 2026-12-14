@@ -37,7 +37,7 @@ export default {
         await ex.verifierTexte(a, 'Swend annulé', `${a.compte.prenom} : "Swend annulé"`);
         await ex.verifierTexte(a, `Ni toi ni ${autre} ne pourrez finalement être là.`, `${a.compte.prenom} : « Ni toi ni ${autre} ne pourrez finalement être là. »`);
         await a.accueil();
-        await ex.verifierTexte(a, /Mes Swends\s+0 à venir/, `${a.compte.prenom} : 0 à venir`);
+        await ex.verifierTexte(a, 'Mes Swends', `${a.compte.prenom} : 0 à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)`);
         await ex.verifierAbsent(a, 'TON PROCHAIN SWEND', `${a.compte.prenom} : plus de "Ton prochain Swend"`);
       }
     });
@@ -45,7 +45,7 @@ export default {
     await ex.etape('Kevin et Sylvain : le Swend est annulé', async () => {
       for (const [a, titulaire, autre] of [[kevin, 'Eliot', 'David'], [sylvain, 'David', 'Eliot']]) {
         await a.accueil();
-        await ex.verifierTexte(a, /Mes Swends\s+0 à venir/, `${a.compte.prenom} : 0 à venir`);
+        await ex.verifierTexte(a, 'Mes Swends', `${a.compte.prenom} : 0 à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)`);
         await ex.verifierAbsent(a, 'TON PROCHAIN SWEND', `${a.compte.prenom} : plus de "Ton prochain Swend"`);
         await A.ouvrirSwend(a, new RegExp(`Swend ${A.deNom(titulaire)} avec ${autre}`));
         await ex.verifierTexte(a, 'Ce Swend a été annulé.', `${a.compte.prenom} : "Ce Swend a été annulé."`);

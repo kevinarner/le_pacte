@@ -146,6 +146,15 @@ export default {
       await ex.verifierTexte(eliot, 'Kevin t’a écrit', 'Eliot : carte toujours là');
       await A.ouvrirMesSwends(eliot);
       await ex.verifierTexte(eliot, '● Kevin t’a écrit', 'Eliot : « ● Kevin t’a écrit » dans Mes Swends');
+      // « Messages » (D-030) : la conversation, signalée non lue, sans contenu.
+      await eliot.accueil();
+      await ex.verifierTexte(eliot, /Messages\s+1/, 'Eliot : pastille « 1 » sur « Messages »');
+      await eliot.cliquer(/^Messages/);
+      await eliot.attendreTexte('Après le Swend · Au père Lapin');
+      await ex.verifierTexte(eliot, '● Kevin t’a écrit', 'Eliot : « Messages » : conversation non lue');
+      await ex.verifierTexte(eliot, /David et Kevin/, 'Eliot : « Messages » : avec David et Kevin');
+      await ex.verifierAbsent(eliot, 'Quelle soirée', 'Eliot : « Messages » : jamais le contenu');
+      await eliot.cliquer('Menu principal');
     });
 
     await ex.etape('Lien web direct (?chat_apres=) : le chat s\'ouvre, l\'adresse est nettoyée', async () => {

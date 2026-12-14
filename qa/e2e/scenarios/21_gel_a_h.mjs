@@ -80,7 +80,7 @@ export default {
 
     await ex.etape('Eliot : Swend passé, plus aucune action d\'imprévu', async () => {
       await eliot.accueil();
-      await ex.verifierTexte(eliot, /Mes Swends\s+0 à venir/, 'Eliot : « 0 à venir »');
+      await ex.verifierTexte(eliot, 'Mes Swends', 'Eliot : « 0 à venir » — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
       await A.ouvrirMesSwends(eliot);
       await ex.verifierTexte(eliot, 'Passés et annulés', 'Eliot : section « Passés et annulés »');
       await ex.verifierAbsent(eliot, 'À venir', 'Eliot : aucune section « À venir »');

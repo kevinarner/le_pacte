@@ -94,7 +94,7 @@ export default {
     await ex.etape('Historique : "Passés et annulés", carte "Annulé"', async () => {
       for (const [a, autre] of [[eliot, 'David Schlang'], [david, 'Eliot Martin']]) {
         await a.accueil();
-        await ex.verifierTexte(a, /Mes Swends\s+0 à venir/, `${a.compte.prenom} : 0 à venir`);
+        await ex.verifierTexte(a, 'Mes Swends', `${a.compte.prenom} : 0 à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)`);
         await A.ouvrirMesSwends(a);
         await ex.verifierTexte(a, 'Passés et annulés', `${a.compte.prenom} : section "Passés et annulés"`);
         await ex.verifierAbsent(a, 'À venir', `${a.compte.prenom} : aucune section "À venir"`);

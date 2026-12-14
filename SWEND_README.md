@@ -218,7 +218,7 @@ Sur son accueil :
 - **« UNE DEMANDE T'ATTEND »** (en tête) : « Eliot a un imprévu » +
   « Répondre à la demande ».
 - Après acceptation : « Tu prends la place d'Eliot ». Le Swend devient alors
-  **son** Swend à venir (« Ton prochain Swend », compteur « 1 à venir »).
+  **son** Swend à venir (« Ton prochain Swend »).
 
 **Indisponibilité spontanée** (tant qu'il est simplement prévu, sans demande
 en cours) : sur la carte « Eliot compte sur toi » et sur la fiche du Swend,
@@ -478,14 +478,13 @@ De haut en bout d'écran :
 
 1. « Bonjour [Prénom] ».
 2. Les demandes qui attendent une réponse (« UNE DEMANDE T'ATTEND »).
-3. « Créer un Swend ».
-4. « Mes Swends — N à venir », avec une pastille s'il y a une action à faire.
-   Seuls comptent les Swends où je serai présent : titulaire, ou personne qui
-   prend la place.
-5. « ON COMPTE SUR TOI ».
-6. « TON PROCHAIN SWEND ».
-7. Les boxes non lues (messages, ou actions qui me concernent).
-8. « Profil ».
+3. Les boxes non lues (messages, ou actions qui me concernent).
+4. « TON PROCHAIN SWEND ».
+5. « Créer un Swend ».
+6. « AU MENU » (D-030) : « Mes Swends » (pastille s'il y a une action à
+   faire), « Messages » (pastille : conversations avec du nouveau), « Mon
+   profil ». Le nombre de Swends à venir n'est plus affiché.
+7. « ON COMPTE SUR TOI ».
 
 Le profil contient aussi « Aide / Nous contacter » (suggestion de restaurant,
 message au support).

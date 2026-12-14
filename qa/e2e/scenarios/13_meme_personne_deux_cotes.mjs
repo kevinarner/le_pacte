@@ -24,7 +24,7 @@ export default {
       await ex.verifierTexte(kevin, /(Eliot|David) compte sur toi pour un Swend/, 'Kevin : "… compte sur toi"');
       await ex.verifier('une seule carte "compte sur toi" pour ce Swend', async () => (await nbCartes(kevin)) === 1,
         { obtenu: async () => `${await nbCartes(kevin)} carte(s)` });
-      await ex.verifierTexte(kevin, /Mes Swends\s+0 à venir/, 'Kevin : 0 à venir');
+      await ex.verifierTexte(kevin, 'Mes Swends', 'Kevin : 0 à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
     });
 
     await ex.etape('Eliot demande à Kevin, qui accepte', async () => {
@@ -39,7 +39,7 @@ export default {
       await ex.verifier('le Swend reste scellé', () => sql('select statut from pactes') === 'confirme');
       await kevin.accueil();
       await ex.verifierTexte(kevin, "Tu prends la place d'Eliot", 'Kevin : "Tu prends la place d\'Eliot"');
-      await ex.verifierTexte(kevin, /Mes Swends\s+1 à venir/, 'Kevin : 1 à venir');
+      await ex.verifierTexte(kevin, 'Mes Swends', 'Kevin : 1 à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
     });
 
     await ex.etape('Kevin ne peut pas prendre aussi la place de David', async () => {

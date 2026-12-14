@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/chat_apres_swend.dart';
 import '../../models/demande_statut.dart';
+import '../../models/entree_messages.dart';
 import '../../models/fil_de_discussion.dart';
 import '../../models/gel_swend.dart';
 import '../../models/pacte.dart';
@@ -23,6 +24,7 @@ import '../creer_pacte/creer_pacte_screen.dart';
 import '../detail_pacte/chat_apres_swend_screen.dart';
 import '../detail_pacte/chat_screen.dart';
 import '../detail_pacte/detail_pacte_screen.dart';
+import '../messages/messages_screen.dart';
 import '../profil/profil_screen.dart';
 
 /// Écran d'accueil général après connexion. Chaque Swend est pensé comme
@@ -130,23 +132,6 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
             .toList()
           ..sort((a, b) => a.dateRetenue!.compareTo(b.dateRetenue!));
     return confirmes.isEmpty ? null : confirmes.first;
-  }
-
-  /// Swends à venir : ni terminés, ni annulés, ni passés (un Swend dont
-  /// l'heure est passée rejoint « Passés et annulés », D-023a).
-  int get _pactesAVenir {
-    final maintenant = DateTime.now();
-    return mesPactes
-            ?.where(
-              (p) =>
-                  _jyVais(p) &&
-                  p.statut != StatutPacte.maintenu &&
-                  p.statut != StatutPacte.annule &&
-                  p.statut != StatutPacte.annuleDoubleAbsence &&
-                  !estPasse(p, maintenant),
-            )
-            .length ??
-        0;
   }
 
   int get _nombreActionsRequises =>
@@ -295,7 +280,28 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
             const SizedBox(height: 22),
             const RubriqueCarte('Au menu'),
             const SizedBox(height: 6),
-            _platMesSwends(),
+            _plat(
+              icone: Icons.favorite_outline,
+              titre: 'Mes Swends',
+              pastille: _nombreActionsRequises,
+              onTap: () => _ouvrir(AccueilScreen(onChanged: widget.onChanged)),
+            ),
+            _plat(
+              icone: Icons.chat_bubble_outline,
+              titre: 'Messages',
+              pastille: _conversationsNonLues,
+              onTap: () => _ouvrir(MessagesScreen(onChanged: widget.onChanged)),
+            ),
+            _plat(
+              icone: Icons.person_outline,
+              titre: 'Mon profil',
+              onTap: () => _ouvrir(
+                ProfilScreen(
+                  onDeconnexion: widget.onDeconnexion,
+                  onChanged: widget.onChanged,
+                ),
+              ),
+            ),
             if (onCompteSurMoi.isNotEmpty) ...[
               const SizedBox(height: 18),
               const RubriqueCarte('ON COMPTE SUR TOI'),
@@ -305,8 +311,6 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
                 const SizedBox(height: 10),
               ],
             ],
-            const SizedBox(height: 4),
-            _lignProfil(),
           ],
         ),
       ),
@@ -588,39 +592,32 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
 
   String _libelleDateCourt(DateTime date) => formaterJourEtMois(date);
 
-  /// « Mes Swends » sur la carte : un plat, son nombre à venir écrit à la
-  /// main, des pointillés et la pastille des actions à faire.
-  Widget _platMesSwends() {
-    final badge = _nombreActionsRequises;
+  /// Conversations avec du nouveau, comptées comme dans « Messages ».
+  int get _conversationsNonLues => entreesMessages(
+    fils: mesFils ?? const [],
+    chats: mesChatsApres ?? const [],
+  ).where((e) => e.nonLu).length;
+
+  /// Une entrée du menu de la carte : pastille, titre, puis le nombre de
+  /// choses à voir s'il y en a, sinon un chevron.
+  Widget _plat({
+    required IconData icone,
+    required String titre,
+    required VoidCallback onTap,
+    int pastille = 0,
+  }) {
     return InkWell(
       borderRadius: BorderRadius.circular(radiusCarte),
-      onTap: () => _ouvrir(AccueilScreen(onChanged: widget.onChanged)),
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
         child: Row(
           children: [
-            const PastilleCarte(Icons.favorite_outline),
+            PastilleCarte(icone, taille: 34),
             const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('Mes Swends', style: StylesCarte.plat),
-                Text(
-                  mesPactes == null ? '...' : '$_pactesAVenir à venir',
-                  style: const TextStyle(
-                    fontFamily: policeMain,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 18,
-                    height: 1.1,
-                    color: AppColors.peche,
-                  ),
-                ),
-              ],
-            ),
+            Expanded(child: Text(titre, style: StylesCarte.plat)),
             const SizedBox(width: 8),
-            const Expanded(child: PointillesCarte()),
-            const SizedBox(width: 8),
-            if (badge > 0)
+            if (pastille > 0)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
@@ -628,7 +625,7 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
-                  '$badge',
+                  '$pastille',
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -642,42 +639,6 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
                 size: 18,
                 color: AppColors.texteAttenue,
               ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Profil est volontairement discret : une ligne plus légère que
-  /// « Mes Swends ».
-  Widget _lignProfil() {
-    return InkWell(
-      borderRadius: BorderRadius.circular(radiusCarte),
-      onTap: () => _ouvrir(
-        ProfilScreen(
-          onDeconnexion: widget.onDeconnexion,
-          onChanged: widget.onChanged,
-        ),
-      ),
-      child: const Padding(
-        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 2),
-        child: Row(
-          children: [
-            PastilleCarte(
-              Icons.person_outline,
-              taille: 30,
-              fond: Colors.transparent,
-              couleur: AppColors.texteAttenue,
-            ),
-            SizedBox(width: 10),
-            Text(
-              'Profil',
-              style: TextStyle(
-                fontFamily: policeTitres,
-                fontSize: 15,
-                color: AppColors.texteAttenue,
-              ),
-            ),
           ],
         ),
       ),

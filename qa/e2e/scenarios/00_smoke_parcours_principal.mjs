@@ -38,7 +38,7 @@ export default {
       await kevin.accueil();
       await ex.verifierTexte(kevin, 'ON COMPTE SUR TOI', 'Kevin voit "On compte sur toi"');
       await ex.verifierTexte(kevin, 'Eliot compte sur toi pour un Swend', 'Kevin : "Eliot compte sur toi pour un Swend"');
-      await ex.verifierTexte(kevin, /Mes Swends\s+0 à venir/, 'Kevin : ne compte pas comme Swend à venir (0 à venir)');
+      await ex.verifierTexte(kevin, 'Mes Swends', 'Kevin : ne compte pas comme Swend à venir (0 à venir) — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
     });
 
     await ex.etape('7-8. Eliot : Un imprévu ? → choisir Kevin, « Demander à Kevin »', async () => {
@@ -64,7 +64,7 @@ export default {
     await ex.etape('13-14. Kevin prend la place d\'Eliot, et le Swend compte pour lui', async () => {
       await kevin.accueil();
       await ex.verifierTexte(kevin, "Tu prends la place d'Eliot", 'Kevin voit "Tu prends la place d\'Eliot"');
-      await ex.verifierTexte(kevin, /Mes Swends\s+1 à venir/, 'Kevin : 1 Swend à venir');
+      await ex.verifierTexte(kevin, 'Mes Swends', 'Kevin : 1 Swend à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
       await ex.verifierTexte(kevin, 'TON PROCHAIN SWEND', 'Kevin : "Ton prochain Swend"');
     });
 

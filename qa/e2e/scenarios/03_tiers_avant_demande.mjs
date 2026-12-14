@@ -18,7 +18,7 @@ export default {
         await a.accueil();
         await ex.verifierTexte(a, 'ON COMPTE SUR TOI', `${p} : "On compte sur toi"`);
         await ex.verifierTexte(a, 'Eliot compte sur toi pour un Swend', `${p} : "Eliot compte sur toi pour un Swend"`);
-        await ex.verifierTexte(a, /Mes Swends\s+0 à venir/, `${p} : 0 Swend à venir`);
+        await ex.verifierTexte(a, 'Mes Swends', `${p} : 0 Swend à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)`);
         await ex.verifierAbsent(a, "UNE DEMANDE T'ATTEND", `${p} : aucune demande en attente`);
         await ex.verifierAbsent(a, 'TON PROCHAIN SWEND', `${p} : pas de "Ton prochain Swend"`);
       }

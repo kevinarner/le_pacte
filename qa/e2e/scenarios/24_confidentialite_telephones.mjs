@@ -110,7 +110,7 @@ export default {
         () => creations.length === 1 && creations[0].corps.includes('Sylvain Landiech')
           && numerosNonAutorises({ reponsesApi: creations }, {}).length === 0,
         { obtenu: () => creations.map((r) => r.corps.slice(0, 300)).join(' | ') || 'aucune réponse' });
-      await ex.verifierTexte(eliot, /Mes Swends\s+2 à venir/, 'Eliot : 2 Swends à venir');
+      await ex.verifierTexte(eliot, 'Mes Swends', 'Eliot : 2 Swends à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
     });
 
     await ex.etape('Sylvain, personne de confiance de David : jamais le numéro d\'Eliot', async () => {

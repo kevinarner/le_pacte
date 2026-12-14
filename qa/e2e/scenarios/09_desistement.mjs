@@ -39,7 +39,7 @@ export default {
 
     await ex.etape('Kevin ne voit plus ce Swend', async () => {
       await kevin.accueil();
-      await ex.verifierTexte(kevin, /Mes Swends\s+0 à venir/, 'Kevin : 0 Swend à venir');
+      await ex.verifierTexte(kevin, 'Mes Swends', 'Kevin : 0 Swend à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
       await ex.verifierAbsent(kevin, "Tu prends la place d'Eliot", 'Kevin : plus "Tu prends la place d\'Eliot"');
       await ex.verifierAbsent(kevin, 'TON PROCHAIN SWEND', 'Kevin : plus de "Ton prochain Swend"');
       await ex.verifierAbsent(kevin, 'ON COMPTE SUR TOI', 'Kevin : plus dans "On compte sur toi"');

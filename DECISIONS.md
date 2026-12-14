@@ -827,7 +827,7 @@ Avant R1, n’importe quel compte pouvait appeler `notifier()` ; avant R1b, n’
 L’accueil prend l’apparence d’une carte de restaurant que l’on feuillette, d’après le prototype « Carte Swend Maison » (v3) choisi par Kevin et Eliot parmi les variantes présentées (Maison, Rétro, Trattoria, Maison ondulée). **Seule l’interface change ; aucun choix d’expérience n’est modifié** (consigne de Kevin du 14/12) :
 - la couverture porte exactement le contenu de l’accueil, dans le même ordre (demandes « Un imprévu ? », conversations non lues, après le Swend, prochain Swend, « Créer un Swend », « Mes Swends » avec le nombre à venir et la pastille d’actions, « On compte sur toi », « Profil » discret), avec les mêmes textes et les mêmes actions ;
 - « Mes Swends » et « Profil » deviennent les pages suivantes de la carte : on les ouvre en tournant les pages (3D) au lieu d’ouvrir un nouvel écran, et on en revient par le logo (« Menu principal »), le retour du système, ou en tirant la page de gauche vers la droite ; on avance aussi en tirant la page de droite vers la gauche ;
-- pas de page « Messages » : l’accueil n’a pas de messagerie indépendante (PRODUCT_RULES §9), la page du prototype n’est pas reprise ;
+- pas de page « Messages » : l’accueil n’a pas de messagerie indépendante (PRODUCT_RULES §9), la page du prototype n’est pas reprise *(remplacé par D-030 : écran « Messages » qui regroupe les conversations existantes)* ;
 - sur téléphone, la page de droite (le contenu) occupe 70 % de la largeur et l’on voit 30 % de la page de gauche, sans contenu ; à partir de 720 px, deux pages entières ;
 - les fiches (Swend, conversation, création, informations, contact) s’ouvrent comme avant, par-dessus la carte ;
 - typographie du site (Georgia, Arial) et écriture manuscrite Caveat (police embarquée, SIL OFL), couleurs du thème du 21/11 sans ajout.
@@ -900,4 +900,28 @@ Seule la personne qui doit donner le Go change. Restent en place, sauf nouvelle 
 
 ### Limite
 Comme avant, `--par` est déclaratif : Claude ne peut pas vérifier qui écrit dans la conversation (la session tourne sur un compte donné). Le contrôle humain effectif reste le clic d'approbation avant la porte.
+
+---
+
+## D-030 — Menu de l'accueil : « Mes Swends », « Messages », « Mon profil »
+
+**Statut : Validée (Kevin, 14/12/2026) ; implémentée, non publiée**
+**Date : 14/12/2026**
+
+### Décision
+Demande de Kevin (capture de la carte « Maison ») : la rubrique « AU MENU » de l'accueil présente trois entrées identiques, sans annotation manuscrite : **« Mes Swends »**, **« Messages »**, **« Mon profil »** (pastille ronde avec icône, titre, puis une pastille de nombre s'il y a du nouveau, sinon un chevron). Choix de Kevin aux deux questions posées :
+- « Messages » ouvre la **liste des conversations existantes** (et non rien du tout) ; c'est une nouvelle règle produit, consignée dans `PRODUCT_RULES.md` §9 ;
+- le nombre de Swends à venir (« 1 à venir ») est **supprimé** de l'accueil.
+
+### Règles
+- « Messages » : conversations d'imprévu d'un Swend pas encore passé où un message a été écrit ou un événement s'est produit ; chats après le Swend et d'annulation encore ouverts. Les conversations avec du nouveau d'abord (« ● Nouveau message », « ● David t'a écrit », « ● Kevin a accepté. », « ● Alors, ce Swend ? »), puis les plus récentes. Chaque ligne : avec qui, puis le Swend (« Swend avec David · 13 janvier à 20h30 », « Après le Swend · Au père Lapin · 13 janvier »). Jamais le contenu d'un message. Aucune conversation ne se démarre d'ici ; on ouvre exactement les mêmes écrans que depuis l'accueil ou la fiche.
+- Pastille de « Messages » sur l'accueil : nombre de conversations avec du nouveau, compté comme dans l'écran.
+- « Mon profil » remplace la ligne discrète « Profil » en bas de l'accueil ; il est maintenant dans le menu, avant « ON COMPTE SUR TOI ».
+- « Mes Swends » : pastille des actions à faire, inchangée ; plus de « N à venir ».
+
+### Mise en œuvre
+`lib/models/entree_messages.dart` (règles de la liste, testées par `test/entree_messages_test.dart`), `lib/screens/messages/messages_screen.dart`, `menu_principal_screen.dart` (menu). Aucune requête ni fonction serveur nouvelle : les mêmes lectures que l'accueil (`remplacants`, `messages`, `evenements_fil`, `mes_chats_swend()`).
+
+### QA
+Banc QA : les vérifications E2E qui lisaient « N à venir » sur l'accueil ne vérifient plus que la présence de « Mes Swends » (le nombre n'existe plus à l'écran) ; l'attente de chargement de l'accueil repose sur « Mon profil » puis la fin des requêtes ; scénario `25_chat_apres_swend` : pastille et contenu de « Messages ».
 

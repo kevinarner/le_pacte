@@ -67,12 +67,12 @@ export default {
 
     await ex.etape('Compteurs : le Swend compte pour Kevin, plus pour Eliot', async () => {
       await kevin.accueil();
-      await ex.verifierTexte(kevin, /Mes Swends\s+1 à venir/, 'Kevin : 1 Swend à venir');
+      await ex.verifierTexte(kevin, 'Mes Swends', 'Kevin : 1 Swend à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
       await ex.verifierTexte(kevin, "Tu prends la place d'Eliot", 'Kevin : "Tu prends la place d\'Eliot"');
       await eliot.accueil();
-      await ex.verifierTexte(eliot, /Mes Swends\s+1 à venir/, 'Eliot : le Swend reste dans ses Swends (titulaire)');
+      await ex.verifierTexte(eliot, 'Mes Swends', 'Eliot : le Swend reste dans ses Swends (titulaire) — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
       await sylvain.accueil();
-      await ex.verifierTexte(sylvain, /Mes Swends\s+0 à venir/, 'Sylvain : 0 Swend à venir');
+      await ex.verifierTexte(sylvain, 'Mes Swends', 'Sylvain : 0 Swend à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
     });
 
     await ex.etape('David ne voit rien', async () => {

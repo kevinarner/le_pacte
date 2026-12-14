@@ -799,6 +799,8 @@ Le chat est contextuel à un Swend et à la relation entre un titulaire et une p
 
 Swend ne doit pas devenir une messagerie générale autonome.
 
+**Écran « Messages » (D-030, 14/12/2026, demande de Kevin).** L’accueil propose « Messages », qui **regroupe les conversations existantes** des Swends, chacune présentée avec son Swend : conversations d’imprévu d’un Swend pas encore passé où quelque chose a déjà été écrit ou s’est passé, chats après le Swend et chats d’annulation encore ouverts (un chat après le Swend jamais ouvert y figure, « Alors, ce Swend ? »). Les conversations avec du nouveau sont en tête, puis les plus récentes ; jamais le contenu d’un message ; une pastille sur l’accueil compte les conversations avec du nouveau. **On n’y démarre aucune conversation** : elles naissent toujours d’un Swend (fiche) ; une conversation terminée ou fermée reste lisible depuis la fiche du Swend, pas depuis « Messages ».
+
 ### 9.1 Accès aux conversations
 
 Une personne de confiance ayant un compte Swend peut discuter avec le titulaire avant même d’être sollicitée.

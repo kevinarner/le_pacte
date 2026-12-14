@@ -32,7 +32,7 @@ export default {
         { obtenu: () => `${drapeau()} / ${demande(FICHES.kevin)}` });
       await ex.verifierTexte(kevin, 'Eliot compte sur toi pour un Swend', 'Kevin reste dans "On compte sur toi"');
       await ex.verifierTexte(kevin, 'Tu as indiqué que tu ne seras pas disponible', 'Kevin : "Tu as indiqué que tu ne seras pas disponible"');
-      await ex.verifierTexte(kevin, /Mes Swends\s+0 à venir/, 'Kevin : toujours 0 à venir');
+      await ex.verifierTexte(kevin, 'Mes Swends', 'Kevin : toujours 0 à venir — accueil chargé (le nombre à venir n’est plus affiché, D-030)');
       await ex.verifier('Eliot notifié (push)', () => notifsEliot() === "Kevin ne sera pas disponible en cas d'imprévu pour ce Swend.", { obtenu: notifsEliot });
     });
 
