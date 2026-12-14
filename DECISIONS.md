@@ -820,7 +820,7 @@ Avant R1, n’importe quel compte pouvait appeler `notifier()` ; avant R1b, n’
 
 ## D-028 — Présentation de l’accueil en carte de restaurant (« Maison »)
 
-**Statut : Validée (présentation) ; publication en attente**  
+**Statut : Validée ; publiée le 14/12/2026**  
 **Date : 14/12/2026**
 
 ### Décision
@@ -840,6 +840,9 @@ Donner à l’app l’identité « restaurant » du site sans toucher au parcour
 
 ### QA (14/12)
 Banc local : métier 1930/0 (dont 4 tests Dart du livre), `flutter analyze` sans erreur ni avertissement, régression complète 29/34 puis les 5 scénarios en échec repris et réussis après adaptation du banc à Flutter 3.50 (saisie des champs, champ d’édition technique) — aucune cause dans l’app ; smoke 28/0 sur la version finale. Aucune exécution sur la production.
+
+### Publication (14/12)
+Go d’Eliot donné dans la conversation le 14/12 (« Je donne mon Go pour que Kevin puisse faire les modifications qu’il souhaite », pris comme Go pour cette publication de l’app seulement, niveau 1, sans paquet ni changement de base). Publication : source `1f3e97c` (comprend aussi le thème du site du 21/11, jusque-là non publié, et la licence OFL de Caveat distribuée avec l’app), `main` avancée par fast-forward `82d9b30` → `1f3e97c`, build de production `48d66d1d9dcb16bc1905d238d6d651a3` construite depuis une copie propre (Flutter 3.50.1, adresse de production, aucune trace de QA, hôtes identiques à la build précédente), `gh-pages` `e597090` → `9cc17cb` (contenu identique octet pour octet à la build, `.nojekyll` conservé), déploiement GitHub Pages n°95 `success` (11:33:34 UTC). Vérification du chargement impossible depuis l’environnement de travail (CanvasKit, Firebase et polices Google refusés par le proxy ; la build précédente se comporte exactement pareil en local) : **à confirmer dans un vrai navigateur**. Retour arrière : republier `gh-pages` `e597090`.
 
 ---
 
