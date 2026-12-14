@@ -925,3 +925,5 @@ Demande de Kevin (capture de la carte « Maison ») : la rubrique « AU MENU » 
 ### QA
 Banc QA : les vérifications E2E qui lisaient « N à venir » sur l'accueil ne vérifient plus que la présence de « Mes Swends » (le nombre n'existe plus à l'écran) ; l'attente de chargement de l'accueil repose sur « Mon profil » puis la fin des requêtes ; scénario `25_chat_apres_swend` : pastille et contenu de « Messages ».
 
+Résultats (14/12, commit `f28b8f9`) : `flutter analyze` sans erreur ni avertissement ; Dart 187/0 (dont 5 tests de la liste) ; smoke 28/0 ; régression complète : métier 1934/0, E2E 948/0, 34/34 scénarios, du premier coup. Aucune exécution sur la production.
+
