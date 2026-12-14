@@ -32,6 +32,10 @@ class AppColors {
 const String policeTitres = 'Georgia';
 const String policeTexte = 'Arial';
 
+/// Écriture manuscrite de la carte « Maison » (police embarquée,
+/// `assets/fonts/Caveat-Bold.ttf`, graisse 700 uniquement).
+const String policeMain = 'Caveat';
+
 const double radiusLg = 16;
 
 /// Arrondi des cartes « papier » du site (cartons d'invitation).

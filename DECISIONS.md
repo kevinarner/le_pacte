@@ -818,6 +818,28 @@ Avant R1, n’importe quel compte pouvait appeler `notifier()` ; avant R1b, n’
 
 ---
 
+## D-028 — Présentation de l’accueil en carte de restaurant (« Maison »)
+
+**Statut : Validée (présentation) ; publication en attente**  
+**Date : 14/12/2026**
+
+### Décision
+L’accueil prend l’apparence d’une carte de restaurant que l’on feuillette, d’après le prototype « Carte Swend Maison » (v3) choisi par Kevin et Eliot parmi les variantes présentées (Maison, Rétro, Trattoria, Maison ondulée). **Seule l’interface change ; aucun choix d’expérience n’est modifié** (consigne de Kevin du 14/12) :
+- la couverture porte exactement le contenu de l’accueil, dans le même ordre (demandes « Un imprévu ? », conversations non lues, après le Swend, prochain Swend, « Créer un Swend », « Mes Swends » avec le nombre à venir et la pastille d’actions, « On compte sur toi », « Profil » discret), avec les mêmes textes et les mêmes actions ;
+- « Mes Swends » et « Profil » deviennent les pages suivantes de la carte : on les ouvre en tournant les pages (3D) au lieu d’ouvrir un nouvel écran, et on en revient par le logo (« Menu principal »), le retour du système, ou en tirant la page de gauche vers la droite ; on avance aussi en tirant la page de droite vers la gauche ;
+- pas de page « Messages » : l’accueil n’a pas de messagerie indépendante (PRODUCT_RULES §9), la page du prototype n’est pas reprise ;
+- sur téléphone, la page de droite (le contenu) occupe 70 % de la largeur et l’on voit 30 % de la page de gauche, sans contenu ; à partir de 720 px, deux pages entières ;
+- les fiches (Swend, conversation, création, informations, contact) s’ouvrent comme avant, par-dessus la carte ;
+- typographie du site (Georgia, Arial) et écriture manuscrite Caveat (police embarquée, SIL OFL), couleurs du thème du 21/11 sans ajout.
+
+### Raison
+Donner à l’app l’identité « restaurant » du site sans toucher au parcours déjà validé et testé.
+
+### Mise en œuvre
+`lib/widgets/carte/livre_carte.dart` (livre, gestes, 70/30), `lib/widgets/carte/elements_carte.dart` (éléments graphiques), `menu_principal_screen.dart` (couverture), `accueil_screen.dart` et `profil_screen.dart` (pages). Les textes lus par l’accessibilité sont inchangés (statut d’un Swend lu après son nom, comme avant).
+
+---
+
 ## Ajouter une décision
 
 Créer une nouvelle entrée avec :

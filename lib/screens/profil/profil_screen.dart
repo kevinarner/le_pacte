@@ -5,18 +5,24 @@ import '../../models/statut_pacte.dart';
 import '../../services/app_store.dart';
 import '../../services/pacte_repository.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/carte/elements_carte.dart';
 import '../../widgets/photo_avatar.dart';
 import '../contact/contact_screen.dart';
 import 'mes_informations_screen.dart';
 
+/// « Profil » : dernière page de la carte (voir `MenuPrincipalScreen`).
 class ProfilScreen extends StatefulWidget {
   final VoidCallback onDeconnexion;
   final VoidCallback onChanged;
+
+  /// Revient sur la couverture de la carte (bouton « Menu principal »).
+  final VoidCallback onRetourMenu;
 
   const ProfilScreen({
     super.key,
     required this.onDeconnexion,
     required this.onChanged,
+    required this.onRetourMenu,
   });
 
   @override
@@ -83,18 +89,17 @@ class _ProfilScreenState extends State<ProfilScreen> {
   Widget build(BuildContext context) {
     final utilisateur = AppStore.moi;
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Image.asset('assets/images/logo_mains.png'),
-          tooltip: 'Menu principal',
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: const Text('Profil'),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+    return Material(
+      type: MaterialType.transparency,
+      child: ListView(
+        padding: margesPageCarte,
         children: [
+          EnTetePageCarte(
+            note: "le chef, c'est toi",
+            titre: 'Profil',
+            onRetour: widget.onRetourMenu,
+          ),
+          const SizedBox(height: 18),
           Center(
             child: Column(
               children: [
@@ -113,7 +118,13 @@ class _ProfilScreenState extends State<ProfilScreen> {
                 const SizedBox(height: 12),
                 Text(
                   utilisateur.nomComplet,
-                  style: Theme.of(context).textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: policeTitres,
+                    fontSize: 22,
+                    height: 1.2,
+                    color: AppColors.texte,
+                  ),
                 ),
                 Text(
                   utilisateur.email,
@@ -126,31 +137,25 @@ class _ProfilScreenState extends State<ProfilScreen> {
           Row(
             children: [
               Expanded(child: _statTuile(pactesRealises, 'Swends réalisés')),
-              const SizedBox(width: 10),
+              const SizedBox(width: 6),
               Expanded(
                 child: _statTuile(remplacementsEffectues, 'remplacements'),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 6),
               Expanded(child: _statTuile(fiabilite, 'fiabilité', suffixe: '%')),
             ],
           ),
-          const SizedBox(height: 20),
-          Card(
-            child: Column(
-              children: [
-                _ligneReglage('Mes informations', _ouvrirMesInformations),
-                _separateur(),
-                _ligneReglage('Notifications', _bientotDisponible),
-                _separateur(),
-                _ligneReglage('Aide / Nous contacter', _ouvrirContact),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          TextButton(
+          const SizedBox(height: 18),
+          _ligneReglage('Mes informations', _ouvrirMesInformations),
+          _ligneReglage('Notifications', _bientotDisponible),
+          _ligneReglage('Aide / Nous contacter', _ouvrirContact),
+          const SizedBox(height: 18),
+          OutlinedButton(
             onPressed: widget.onDeconnexion,
             child: const Text('Se déconnecter'),
           ),
+          const SizedBox(height: 22),
+          const PiedDePageCarte(2),
         ],
       ),
     );
@@ -158,17 +163,17 @@ class _ProfilScreenState extends State<ProfilScreen> {
 
   Widget _statTuile(int? valeur, String label, {String suffixe = ''}) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.outline),
-        borderRadius: BorderRadius.circular(radiusLg),
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+      decoration: decorPapier(),
       child: Column(
         children: [
           Text(
             valeur == null ? '—' : '$valeur$suffixe',
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+            style: const TextStyle(
+              fontFamily: policeTitres,
+              fontSize: 20,
+              color: AppColors.accent,
+            ),
           ),
           const SizedBox(height: 2),
           Text(
@@ -185,17 +190,32 @@ class _ProfilScreenState extends State<ProfilScreen> {
     );
   }
 
-  Widget _separateur() => const Divider(height: 1, indent: 16, endIndent: 16);
-
   Widget _ligneReglage(String label, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(radiusCarte),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 13),
         child: Row(
           children: [
-            Expanded(child: Text(label)),
-            const Icon(Icons.chevron_right, size: 18, color: Colors.black38),
+            Flexible(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontFamily: policeTitres,
+                  fontSize: 16,
+                  color: AppColors.texte,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            const Expanded(child: PointillesCarte()),
+            const SizedBox(width: 4),
+            const Icon(
+              Icons.chevron_right,
+              size: 18,
+              color: AppColors.texteAttenue,
+            ),
           ],
         ),
       ),

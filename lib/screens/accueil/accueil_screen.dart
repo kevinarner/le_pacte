@@ -15,12 +15,21 @@ import '../../theme/app_theme.dart';
 import '../../utils/date_fr.dart';
 import '../../utils/heure_paris.dart';
 import '../../utils/noms.dart';
+import '../../widgets/carte/elements_carte.dart';
 import '../detail_pacte/detail_pacte_screen.dart';
 
+/// « Mes Swends » : page 1 de la carte (voir `MenuPrincipalScreen`).
 class AccueilScreen extends StatefulWidget {
   final VoidCallback onChanged;
 
-  const AccueilScreen({super.key, required this.onChanged});
+  /// Revient sur la couverture de la carte (bouton « Menu principal »).
+  final VoidCallback onRetourMenu;
+
+  const AccueilScreen({
+    super.key,
+    required this.onChanged,
+    required this.onRetourMenu,
+  });
 
   @override
   State<AccueilScreen> createState() => _AccueilScreenState();
@@ -51,9 +60,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
     });
     try {
       final resultat = (await PacteRepository.mesPactes())
-          .where(
-            (p) => !_desisteDe(p) && !_passeSansMoi(p),
-          )
+          .where((p) => !_desisteDe(p) && !_passeSansMoi(p))
           .toList();
       _trierParPriorite(resultat);
       Set<String>? scelles;
@@ -65,7 +72,8 @@ class _AccueilScreenState extends State<AccueilScreen> {
       var chats = const <String, ChatApresSwend>{};
       try {
         chats = {
-          for (final c in await ChatApresSwendRepository.mesChats()) c.pacteId: c,
+          for (final c in await ChatApresSwendRepository.mesChats())
+            c.pacteId: c,
         };
       } catch (_) {
         // Sans chats : les cartes restent celles d'avant.
@@ -86,58 +94,71 @@ class _AccueilScreenState extends State<AccueilScreen> {
   Widget build(BuildContext context) {
     final liste = pactes;
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Image.asset('assets/images/logo_mains.png'),
-          tooltip: 'Menu principal',
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: const Text('Mes Swends'),
-      ),
-      body: erreur != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.error_outline,
+    final Widget corps = erreur != null
+        ? Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    color: AppColors.erreur,
+                    size: 32,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    "Impossible de charger tes Swends.\n$erreur",
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
                       color: AppColors.erreur,
-                      size: 32,
+                      fontSize: 12,
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      "Impossible de charger tes Swends.\n$erreur",
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: AppColors.erreur,
-                        fontSize: 12,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: _charger,
-                      child: const Text('Réessayer'),
-                    ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: _charger,
+                    child: const Text('Réessayer'),
+                  ),
+                ],
               ),
-            )
-          : liste == null
-          ? const Center(child: CircularProgressIndicator())
-          : liste.isEmpty
-          ? const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  "Aucun Swend pour l'instant.\nCrée-en un depuis l'accueil.",
-                  textAlign: TextAlign.center,
-                ),
+            ),
+          )
+        : liste == null
+        ? const Center(child: CircularProgressIndicator())
+        : liste.isEmpty
+        ? const Center(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Text(
+                "Aucun Swend pour l'instant.\nCrée-en un depuis l'accueil.",
+                textAlign: TextAlign.center,
               ),
-            )
-          : _liste(liste),
+            ),
+          )
+        : _liste(liste);
+
+    return Material(
+      type: MaterialType.transparency,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              margesPageCarte.left,
+              margesPageCarte.top,
+              margesPageCarte.right - 8,
+              4,
+            ),
+            child: EnTetePageCarte(
+              note: 'la spécialité maison',
+              titre: 'Mes Swends',
+              onRetour: widget.onRetourMenu,
+            ),
+          ),
+          Expanded(child: corps),
+        ],
+      ),
     );
   }
 
@@ -250,17 +271,24 @@ class _AccueilScreenState extends State<AccueilScreen> {
           return a.id.compareTo(b.id);
         });
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 88),
+      padding: EdgeInsets.fromLTRB(
+        margesPageCarte.left,
+        14,
+        margesPageCarte.right,
+        margesPageCarte.bottom,
+      ),
       children: [
         if (aVenir.isNotEmpty) ...[
           _titreSection('À venir'),
           for (final p in aVenir) _cardPacte(p),
         ],
         if (passes.isNotEmpty) ...[
-          if (aVenir.isNotEmpty) const SizedBox(height: 12),
+          if (aVenir.isNotEmpty) const SizedBox(height: 8),
           _titreSection('Passés et annulés'),
           for (final p in passes) _cardPacte(p),
         ],
+        const SizedBox(height: 14),
+        const PiedDePageCarte(1),
       ],
     );
   }
@@ -282,16 +310,8 @@ class _AccueilScreenState extends State<AccueilScreen> {
   }
 
   Widget _titreSection(String titre) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
-    child: Text(
-      titre,
-      style: const TextStyle(
-        fontWeight: FontWeight.w800,
-        fontSize: 13,
-        color: AppColors.texteAttenue,
-        letterSpacing: 0.3,
-      ),
-    ),
+    padding: const EdgeInsets.fromLTRB(0, 4, 0, 12),
+    child: RubriqueCarte(titre),
   );
 
   Widget _cardPacte(Pacte pacte) {
@@ -341,7 +361,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           decoration: BoxDecoration(
             color: AppColors.erreur,
-            borderRadius: BorderRadius.circular(radiusLg),
+            borderRadius: BorderRadius.circular(radiusCarte),
           ),
           child: const Icon(Icons.delete_outline, color: Colors.white),
         ),
@@ -350,10 +370,10 @@ class _AccueilScreenState extends State<AccueilScreen> {
         // Un Swend annulé reste consultable mais ne doit jamais paraître
         // actif : carte grisée, textes atténués, badge « Annulé » bien
         // lisible, pas de compte à rebours.
-        child: Card(
-          color: annule ? AppColors.neutre : null,
+        child: CartonCarte(
+          fond: annule ? AppColors.neutre : AppColors.surface,
+          padding: EdgeInsets.zero,
           child: InkWell(
-            borderRadius: BorderRadius.circular(radiusLg),
             onTap: () async {
               await Navigator.push(
                 context,
@@ -365,60 +385,63 @@ class _AccueilScreenState extends State<AccueilScreen> {
               await _charger();
             },
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 11),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          titre,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            fontSize: 15,
-                            color: annule ? AppColors.texteAttenue : null,
+                  // Le statut est affiché au-dessus du nom mais lu après
+                  // lui (accessibilité), comme avant.
+                  ExcludeSemantics(
+                    child: Wrap(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: tag.fond,
+                            borderRadius: BorderRadius.circular(999),
+                            border: tag.bordure != null
+                                ? Border.all(color: tag.bordure!)
+                                : null,
+                          ),
+                          child: Text(
+                            affichage.libelle,
+                            style: TextStyle(fontSize: 11.5, color: tag.texte),
                           ),
                         ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: tag.fond,
-                          borderRadius: BorderRadius.circular(999),
-                          border: tag.bordure != null
-                              ? Border.all(color: tag.bordure!)
-                              : null,
-                        ),
-                        child: Text(
-                          affichage.libelle,
-                          style: TextStyle(fontSize: 11.5, color: tag.texte),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
+                  Text(
+                    titre,
+                    style: StylesCarte.plat.copyWith(
+                      color: annule ? AppColors.texteAttenue : null,
+                    ),
+                  ),
+                  Semantics(
+                    label: affichage.libelle,
+                    child: const SizedBox.shrink(),
+                  ),
+                  const SizedBox(height: 4),
                   if (pacte.dateRetenue != null)
                     Text(
                       '${pacte.type == TypeRepas.dejeuner ? 'Déjeuner' : 'Dîner'} · '
                       '${formaterJourCourtChiffres(pacte.dateRetenue!)} '
                       'à ${formaterHeure(heureParis(pacte.dateRetenue!))}',
-                      style: TextStyle(
-                        color: annule ? Colors.black38 : Colors.black54,
-                        fontSize: 13,
+                      style: StylesCarte.detail.copyWith(
+                        color: annule
+                            ? AppColors.texteAttenue.withValues(alpha: 0.7)
+                            : null,
                       ),
                     )
                   else if (pacte.datesProposees.isNotEmpty)
                     Text(
                       '${pacte.type == TypeRepas.dejeuner ? 'Déjeuner' : 'Dîner'} · '
                       '${pacte.datesProposees.length} date${pacte.datesProposees.length > 1 ? 's' : ''} proposée${pacte.datesProposees.length > 1 ? 's' : ''}',
-                      style: const TextStyle(
-                        color: Colors.black54,
-                        fontSize: 13,
-                      ),
+                      style: StylesCarte.detail,
                     ),
                   // Chat après le Swend ; Swend annulé : chat d'annulation
                   // entre titulaires (D-027 lot 2).
@@ -434,14 +457,17 @@ class _AccueilScreenState extends State<AccueilScreen> {
                         const Icon(
                           Icons.access_time,
                           size: 14,
-                          color: Colors.black45,
+                          color: AppColors.peche,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           _libelleRelatif(pacte.dateRetenue!),
                           style: const TextStyle(
-                            color: Colors.black45,
-                            fontSize: 12,
+                            fontFamily: policeMain,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 17,
+                            height: 1.1,
+                            color: AppColors.peche,
                           ),
                         ),
                       ],
@@ -504,7 +530,9 @@ class _AccueilScreenState extends State<AccueilScreen> {
     final jour = jourParis(date);
     final aujourdhui = aujourdhuiParis();
     final jours = DateTime.utc(jour.year, jour.month, jour.day)
-        .difference(DateTime.utc(aujourdhui.year, aujourdhui.month, aujourdhui.day))
+        .difference(
+          DateTime.utc(aujourdhui.year, aujourdhui.month, aujourdhui.day),
+        )
         .inDays;
     if (jours < 0) return 'Passé';
     if (jours == 0) return "Aujourd'hui";

@@ -81,7 +81,12 @@ export class Acteur {
   async seConnecter() {
     await this.page.getByRole('textbox').first().waitFor({ timeout: DELAI });
     await this.saisir(this.page.getByRole('textbox').nth(0), this.compte.email);
-    await this.saisir(this.page.getByRole('textbox').nth(1), config.QA_MOT_DE_PASSE);
+    // Mot de passe : on y passe au clavier (Tab), seul moyen fiable avec
+    // Flutter 3.50 de quitter le champ email sans y laisser la saisie.
+    await this.page.waitForTimeout(300);
+    await this.page.keyboard.press('Tab');
+    await this.page.waitForTimeout(200);
+    await this.page.keyboard.type(config.QA_MOT_DE_PASSE, { delay: 20 });
     await this.cliquer('Se connecter');
     await this.attendreTexte(`Bonjour ${this.compte.prenom}`);
     await this.accueilCharge();
@@ -127,16 +132,28 @@ export class Acteur {
   }
 
   // --- Actions ----------------------------------------------------------------
+  // Clic à la souris au centre du champ plutôt que sur son nœud
+  // d'accessibilité : avec Flutter 3.50, cliquer le nœud d'un deuxième champ
+  // ne lui donne pas la saisie (le texte part dans le champ précédent).
+  async cliquerChamp(champ) {
+    await champ.scrollIntoViewIfNeeded().catch(() => {});
+    const b = await champ.boundingBox();
+    if (b) await this.page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    else await champ.click();
+  }
   async saisir(champ, texte) {
-    await champ.click();
+    await this.cliquerChamp(champ);
     await this.page.waitForTimeout(150);
     await this.page.keyboard.press('Control+A');
     await this.page.keyboard.press('Backspace');
     if (texte) await this.page.keyboard.type(texte, { delay: 20 });
     // Flutter peut perdre la toute première frappe : on vérifie et on corrige.
-    const valeur = await champ.inputValue().catch(() => null);
+    // Un champ masqué (mot de passe) n'expose pas sa vraie valeur avec
+    // Flutter 3.50 : on ne peut pas la vérifier.
+    const masque = (await champ.getAttribute('type').catch(() => null)) === 'password';
+    const valeur = masque ? null : await champ.inputValue().catch(() => null);
     if (valeur !== null && texte && valeur !== texte) {
-      await champ.click(); await this.page.keyboard.press('Control+A'); await this.page.keyboard.press('Backspace');
+      await this.cliquerChamp(champ); await this.page.keyboard.press('Control+A'); await this.page.keyboard.press('Backspace');
       await this.page.keyboard.type(texte, { delay: 40 });
     }
   }
