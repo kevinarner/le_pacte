@@ -33,5 +33,5 @@
 | Harmonisation tu/vous | Validé pour plus tard | Non implémenté | Non applicable | Non applicable | Aujourd'hui : vous côté titulaire, tu côté personne de confiance. |
 | Staging | Validé pour plus tard | Non implémenté | Non applicable | Non applicable | Seul environnement de test : le banc QA local. |
 | CI | Validé pour plus tard | Non implémenté | Non applicable | Non applicable | Le banc QA existe mais n'est pas branché sur une CI. |
-| Accueil en carte de restaurant « Maison » | Validé (D-028, présentation seulement) | Implémenté | QA en cours | Test réel à faire | Couverture = accueil inchangé ; « Mes Swends » et « Profil » en pages que l’on tourne ; 70/30 sur téléphone. Non publié. |
+| Accueil en carte de restaurant « Maison » | Validé (D-028, présentation seulement) | Implémenté | QA OK | Test réel à faire | Couverture = accueil inchangé ; « Mes Swends » et « Profil » en pages que l’on tourne ; 70/30 sur téléphone. Non publié. |
 | TestFlight / tests iOS natifs | Validé pour plus tard | Non implémenté | Non applicable | Non applicable | Seul le web est déployé ; QA en Chromium. |

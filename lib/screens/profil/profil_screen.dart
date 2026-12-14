@@ -134,16 +134,21 @@ class _ProfilScreenState extends State<ProfilScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(child: _statTuile(pactesRealises, 'Swends réalisés')),
-              const SizedBox(width: 6),
-              Expanded(
-                child: _statTuile(remplacementsEffectues, 'remplacements'),
-              ),
-              const SizedBox(width: 6),
-              Expanded(child: _statTuile(fiabilite, 'fiabilité', suffixe: '%')),
-            ],
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _statTuile(pactesRealises, 'Swends réalisés')),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: _statTuile(remplacementsEffectues, 'remplacements'),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: _statTuile(fiabilite, 'fiabilité', suffixe: '%'),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 18),
           _ligneReglage('Mes informations', _ouvrirMesInformations),
@@ -166,6 +171,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
       decoration: decorPapier(),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             valeur == null ? '—' : '$valeur$suffixe',
@@ -176,13 +182,22 @@ class _ProfilScreenState extends State<ProfilScreen> {
             ),
           ),
           const SizedBox(height: 2),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 10.5,
-              color: AppColors.texteAttenue,
-              height: 1.2,
+          // Page étroite (70 %) : un mot long se réduit au lieu d'être coupé.
+          // Un mot par ligne ; lu d'une traite par l'accessibilité.
+          Semantics(
+            label: label,
+            excludeSemantics: true,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label.replaceAll(' ', '\n'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 10.5,
+                  color: AppColors.texteAttenue,
+                  height: 1.2,
+                ),
+              ),
             ),
           ),
         ],
@@ -196,27 +211,32 @@ class _ProfilScreenState extends State<ProfilScreen> {
       borderRadius: BorderRadius.circular(radiusCarte),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 13),
-        child: Row(
-          children: [
-            Flexible(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  fontFamily: policeTitres,
-                  fontSize: 16,
-                  color: AppColors.texte,
+        // Le libellé prend sa largeur naturelle (au plus 80 %), les
+        // pointillés le reste.
+        child: LayoutBuilder(
+          builder: (context, c) => Row(
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: c.maxWidth * 0.8),
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontFamily: policeTitres,
+                    fontSize: 16,
+                    color: AppColors.texte,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 8),
-            const Expanded(child: PointillesCarte()),
-            const SizedBox(width: 4),
-            const Icon(
-              Icons.chevron_right,
-              size: 18,
-              color: AppColors.texteAttenue,
-            ),
-          ],
+              const SizedBox(width: 8),
+              const Expanded(child: PointillesCarte()),
+              const SizedBox(width: 4),
+              const Icon(
+                Icons.chevron_right,
+                size: 18,
+                color: AppColors.texteAttenue,
+              ),
+            ],
+          ),
         ),
       ),
     );

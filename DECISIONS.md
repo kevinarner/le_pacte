@@ -838,6 +838,9 @@ Donner à l’app l’identité « restaurant » du site sans toucher au parcour
 ### Mise en œuvre
 `lib/widgets/carte/livre_carte.dart` (livre, gestes, 70/30), `lib/widgets/carte/elements_carte.dart` (éléments graphiques), `menu_principal_screen.dart` (couverture), `accueil_screen.dart` et `profil_screen.dart` (pages). Les textes lus par l’accessibilité sont inchangés (statut d’un Swend lu après son nom, comme avant).
 
+### QA (14/12)
+Banc local : métier 1930/0 (dont 4 tests Dart du livre), `flutter analyze` sans erreur ni avertissement, régression complète 29/34 puis les 5 scénarios en échec repris et réussis après adaptation du banc à Flutter 3.50 (saisie des champs, champ d’édition technique) — aucune cause dans l’app ; smoke 28/0 sur la version finale. Aucune exécution sur la production.
+
 ---
 
 ## Ajouter une décision
