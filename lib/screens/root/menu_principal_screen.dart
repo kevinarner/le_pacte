@@ -18,7 +18,6 @@ import '../../utils/heure_paris.dart';
 import '../../utils/noms.dart';
 import '../../widgets/action_disponibilite.dart';
 import '../../widgets/carte/elements_carte.dart';
-import '../../widgets/carte/livre_carte.dart';
 import '../accueil/accueil_screen.dart';
 import '../creer_pacte/creer_pacte_screen.dart';
 import '../detail_pacte/chat_apres_swend_screen.dart';
@@ -33,10 +32,9 @@ import '../profil/profil_screen.dart';
 /// notification de message, la liste des Swends et un accès discret au
 /// profil.
 ///
-/// Présentation (14/12) : une carte de restaurant (« Maison »). La
-/// couverture porte l'accueil ; « Mes Swends » et « Profil » sont les pages
-/// suivantes, que l'on ouvre en tournant les pages au lieu d'ouvrir un
-/// nouvel écran. Contenu, ordre et actions inchangés.
+/// Présentation (14/12) : le style de la carte de restaurant « Maison ».
+/// Contenu, ordre, actions et navigation inchangés : « Mes Swends » et
+/// « Profil » s'ouvrent dans un nouvel écran, comme avant.
 class MenuPrincipalScreen extends StatefulWidget {
   final VoidCallback onDeconnexion;
   final VoidCallback onChanged;
@@ -51,13 +49,7 @@ class MenuPrincipalScreen extends StatefulWidget {
   State<MenuPrincipalScreen> createState() => _MenuPrincipalScreenState();
 }
 
-const _pageCouverture = 0;
-const _pageMesSwends = 1;
-const _pageProfil = 2;
-
 class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
-  final _livre = LivreCarteControleur();
-  int _page = _pageCouverture;
   List<Pacte>? mesPactes;
   List<FilDeDiscussion>? mesFils;
 
@@ -229,49 +221,8 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
     _charger();
   }
 
-  /// Retour sur la couverture : elle recharge ses données, comme au retour
-  /// d'un écran auparavant.
-  void _surPage(int page) {
-    setState(() => _page = page);
-    if (page == _pageCouverture) {
-      widget.onChanged();
-      _charger();
-    }
-  }
-
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.neutre,
-      body: SafeArea(
-        child: PopScope(
-          // Retour système depuis Mes Swends ou Profil : on revient sur la
-          // couverture, comme on fermait l'écran auparavant.
-          canPop: _page == _pageCouverture,
-          onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) _livre.aller(_pageCouverture);
-          },
-          child: LivreCarte(
-            controleur: _livre,
-            nombrePages: 3,
-            onPage: _surPage,
-            page: (context, index) => switch (index) {
-              _pageMesSwends => AccueilScreen(
-                onChanged: widget.onChanged,
-                onRetourMenu: () => _livre.aller(_pageCouverture),
-              ),
-              _pageProfil => ProfilScreen(
-                onDeconnexion: widget.onDeconnexion,
-                onChanged: widget.onChanged,
-                onRetourMenu: () => _livre.aller(_pageCouverture),
-              ),
-              _ => _couverture(),
-            },
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => PageCarte(child: _couverture());
 
   Widget _couverture() {
     final prochain = _prochainPacte;
@@ -356,23 +307,6 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
             ],
             const SizedBox(height: 4),
             _lignProfil(),
-            const SizedBox(height: 14),
-            const Divider(color: AppColors.outline, height: 1),
-            const SizedBox(height: 8),
-            const ExcludeSemantics(
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  'glisse ›',
-                  style: TextStyle(
-                    fontFamily: policeMain,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 19,
-                    color: AppColors.accent,
-                  ),
-                ),
-              ),
-            ),
           ],
         ),
       ),
@@ -660,7 +594,7 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
     final badge = _nombreActionsRequises;
     return InkWell(
       borderRadius: BorderRadius.circular(radiusCarte),
-      onTap: () => _livre.aller(_pageMesSwends),
+      onTap: () => _ouvrir(AccueilScreen(onChanged: widget.onChanged)),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
         child: Row(
@@ -719,7 +653,12 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
   Widget _lignProfil() {
     return InkWell(
       borderRadius: BorderRadius.circular(radiusCarte),
-      onTap: () => _livre.aller(_pageProfil),
+      onTap: () => _ouvrir(
+        ProfilScreen(
+          onDeconnexion: widget.onDeconnexion,
+          onChanged: widget.onChanged,
+        ),
+      ),
       child: const Padding(
         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         child: Row(

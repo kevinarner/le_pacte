@@ -820,7 +820,7 @@ Avant R1, n’importe quel compte pouvait appeler `notifier()` ; avant R1b, n’
 
 ## D-028 — Présentation de l’accueil en carte de restaurant (« Maison »)
 
-**Statut : Validée ; publiée le 14/12/2026**  
+**Statut : Validée ; publiée le 14/12/2026 ; révisée le 14/12 (sans livre, à publier)**  
 **Date : 14/12/2026**
 
 ### Décision
@@ -843,6 +843,14 @@ Banc local : métier 1930/0 (dont 4 tests Dart du livre), `flutter analyze` sans
 
 ### Publication (14/12)
 Go d’Eliot donné dans la conversation le 14/12 (« Je donne mon Go pour que Kevin puisse faire les modifications qu’il souhaite », pris comme Go pour cette publication de l’app seulement, niveau 1, sans paquet ni changement de base). Publication : source `1f3e97c` (comprend aussi le thème du site du 21/11, jusque-là non publié, et la licence OFL de Caveat distribuée avec l’app), `main` avancée par fast-forward `82d9b30` → `1f3e97c`, build de production `48d66d1d9dcb16bc1905d238d6d651a3` construite depuis une copie propre (Flutter 3.50.1, adresse de production, aucune trace de QA, hôtes identiques à la build précédente), `gh-pages` `e597090` → `9cc17cb` (contenu identique octet pour octet à la build, `.nojekyll` conservé), déploiement GitHub Pages n°95 `success` (11:33:34 UTC). Vérification du chargement impossible depuis l’environnement de travail (CanvasKit, Firebase et polices Google refusés par le proxy ; la build précédente se comporte exactement pareil en local) : **à confirmer dans un vrai navigateur**. Retour arrière : republier `gh-pages` `e597090`.
+
+### Révision du 14/12 (demande de Kevin) : sans livre
+Après la publication, Kevin demande de retirer le concept du livre, qui ne rend pas bien et nuit à la lisibilité :
+- plus de page de gauche (le contenu occupe toute la largeur ; sur grand écran, une seule colonne centrée de 640 px au plus) ;
+- plus de pages qui tournent : « Mes Swends » et « Profil » s'ouvrent de nouveau dans un nouvel écran, comme avant D-028, et l'on en revient par le logo « Menu principal » ou le retour du système ; les gestes de page, la mention « glisse › » et les numéros de page disparaissent ;
+- les notes manuscrites « la spécialité maison » et « le chef, c'est toi » sont retirées.
+
+Le style « Maison » reste (couverture, rubriques, cartons, typographie, « Bonjour … » manuscrit). La navigation redevient exactement celle d'avant D-028 ; les points de la décision sur le livre, les gestes et la mise en page 70/30 sont caducs. Mise en œuvre : `lib/widgets/carte/livre_carte.dart` et son test supprimés ; `PageCarte` (écran à une colonne) dans `elements_carte.dart`.
 
 ---
 

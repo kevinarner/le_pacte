@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/perspective_pacte.dart';
 import '../../models/statut_pacte.dart';
+import '../../models/utilisateur.dart';
 import '../../services/app_store.dart';
 import '../../services/pacte_repository.dart';
 import '../../theme/app_theme.dart';
@@ -10,19 +11,14 @@ import '../../widgets/photo_avatar.dart';
 import '../contact/contact_screen.dart';
 import 'mes_informations_screen.dart';
 
-/// « Profil » : dernière page de la carte (voir `MenuPrincipalScreen`).
 class ProfilScreen extends StatefulWidget {
   final VoidCallback onDeconnexion;
   final VoidCallback onChanged;
-
-  /// Revient sur la couverture de la carte (bouton « Menu principal »).
-  final VoidCallback onRetourMenu;
 
   const ProfilScreen({
     super.key,
     required this.onDeconnexion,
     required this.onChanged,
-    required this.onRetourMenu,
   });
 
   @override
@@ -89,80 +85,87 @@ class _ProfilScreenState extends State<ProfilScreen> {
   Widget build(BuildContext context) {
     final utilisateur = AppStore.moi;
 
-    return Material(
-      type: MaterialType.transparency,
-      child: ListView(
-        padding: margesPageCarte,
+    return PageCarte(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          EnTetePageCarte(
-            note: "le chef, c'est toi",
-            titre: 'Profil',
-            onRetour: widget.onRetourMenu,
-          ),
-          const SizedBox(height: 18),
-          Center(
-            child: Column(
-              children: [
-                PhotoAvatar(
-                  photo: utilisateur.photo,
-                  nom: utilisateur.nomComplet,
-                  taille: 76,
-                  libellePlaceholder: utilisateur.photo == null
-                      ? 'Ta photo'
-                      : null,
-                  onPhotoChoisie: (octets) => setState(() {
-                    utilisateur.photo = octets;
-                    widget.onChanged();
-                  }),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  utilisateur.nomComplet,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: policeTitres,
-                    fontSize: 22,
-                    height: 1.2,
-                    color: AppColors.texte,
-                  ),
-                ),
-                Text(
-                  utilisateur.email,
-                  style: const TextStyle(color: AppColors.texteAttenue),
-                ),
-              ],
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              margesPageCarte.left - 8,
+              margesPageCarte.top - 8,
+              margesPageCarte.right,
+              4,
             ),
+            child: const EnTetePageCarte(titre: 'Profil'),
           ),
-          const SizedBox(height: 20),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: _statTuile(pactesRealises, 'Swends réalisés')),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: _statTuile(remplacementsEffectues, 'remplacements'),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: _statTuile(fiabilite, 'fiabilité', suffixe: '%'),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 18),
-          _ligneReglage('Mes informations', _ouvrirMesInformations),
-          _ligneReglage('Notifications', _bientotDisponible),
-          _ligneReglage('Aide / Nous contacter', _ouvrirContact),
-          const SizedBox(height: 18),
-          OutlinedButton(
-            onPressed: widget.onDeconnexion,
-            child: const Text('Se déconnecter'),
-          ),
-          const SizedBox(height: 22),
-          const PiedDePageCarte(2),
+          Expanded(child: _contenu(utilisateur)),
         ],
       ),
+    );
+  }
+
+  Widget _contenu(Utilisateur utilisateur) {
+    return ListView(
+      padding: margesPageCarte.copyWith(top: 14),
+      children: [
+        Center(
+          child: Column(
+            children: [
+              PhotoAvatar(
+                photo: utilisateur.photo,
+                nom: utilisateur.nomComplet,
+                taille: 76,
+                libellePlaceholder: utilisateur.photo == null
+                    ? 'Ta photo'
+                    : null,
+                onPhotoChoisie: (octets) => setState(() {
+                  utilisateur.photo = octets;
+                  widget.onChanged();
+                }),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                utilisateur.nomComplet,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: policeTitres,
+                  fontSize: 22,
+                  height: 1.2,
+                  color: AppColors.texte,
+                ),
+              ),
+              Text(
+                utilisateur.email,
+                style: const TextStyle(color: AppColors.texteAttenue),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _statTuile(pactesRealises, 'Swends réalisés')),
+              const SizedBox(width: 6),
+              Expanded(
+                child: _statTuile(remplacementsEffectues, 'remplacements'),
+              ),
+              const SizedBox(width: 6),
+              Expanded(child: _statTuile(fiabilite, 'fiabilité', suffixe: '%')),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        _ligneReglage('Mes informations', _ouvrirMesInformations),
+        _ligneReglage('Notifications', _bientotDisponible),
+        _ligneReglage('Aide / Nous contacter', _ouvrirContact),
+        const SizedBox(height: 18),
+        OutlinedButton(
+          onPressed: widget.onDeconnexion,
+          child: const Text('Se déconnecter'),
+        ),
+      ],
     );
   }
 

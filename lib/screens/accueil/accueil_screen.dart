@@ -18,18 +18,10 @@ import '../../utils/noms.dart';
 import '../../widgets/carte/elements_carte.dart';
 import '../detail_pacte/detail_pacte_screen.dart';
 
-/// « Mes Swends » : page 1 de la carte (voir `MenuPrincipalScreen`).
 class AccueilScreen extends StatefulWidget {
   final VoidCallback onChanged;
 
-  /// Revient sur la couverture de la carte (bouton « Menu principal »).
-  final VoidCallback onRetourMenu;
-
-  const AccueilScreen({
-    super.key,
-    required this.onChanged,
-    required this.onRetourMenu,
-  });
+  const AccueilScreen({super.key, required this.onChanged});
 
   @override
   State<AccueilScreen> createState() => _AccueilScreenState();
@@ -138,23 +130,18 @@ class _AccueilScreenState extends State<AccueilScreen> {
           )
         : _liste(liste);
 
-    return Material(
-      type: MaterialType.transparency,
+    return PageCarte(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(
-              margesPageCarte.left,
-              margesPageCarte.top,
-              margesPageCarte.right - 8,
+              margesPageCarte.left - 8,
+              margesPageCarte.top - 8,
+              margesPageCarte.right,
               4,
             ),
-            child: EnTetePageCarte(
-              note: 'la spécialité maison',
-              titre: 'Mes Swends',
-              onRetour: widget.onRetourMenu,
-            ),
+            child: const EnTetePageCarte(titre: 'Mes Swends'),
           ),
           Expanded(child: corps),
         ],
@@ -287,8 +274,6 @@ class _AccueilScreenState extends State<AccueilScreen> {
           _titreSection('Passés et annulés'),
           for (final p in passes) _cardPacte(p),
         ],
-        const SizedBox(height: 14),
-        const PiedDePageCarte(1),
       ],
     );
   }

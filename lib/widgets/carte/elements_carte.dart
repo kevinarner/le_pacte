@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
@@ -8,8 +6,31 @@ import '../../theme/app_theme.dart';
 /// 14/12) : typographie, rubriques, cartons en papier. Purement visuels :
 /// les textes lus par l'accessibilité restent ceux des écrans d'avant.
 
-/// Marges du contenu d'une page : à gauche, on laisse la couture.
-const EdgeInsets margesPageCarte = EdgeInsets.fromLTRB(28, 20, 14, 18);
+/// Marges du contenu d'un écran de la carte.
+const EdgeInsets margesPageCarte = EdgeInsets.fromLTRB(20, 20, 20, 24);
+
+/// Largeur maximale du contenu sur un grand écran : une seule colonne,
+/// centrée.
+const double largeurMaxCarte = 640;
+
+/// Écran de la carte : fond du thème, contenu centré sur une seule colonne.
+class PageCarte extends StatelessWidget {
+  final Widget child;
+  const PageCarte({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: largeurMaxCarte),
+          child: child,
+        ),
+      ),
+    ),
+  );
+}
 
 class StylesCarte {
   static const titre = TextStyle(
@@ -19,13 +40,6 @@ class StylesCarte {
     letterSpacing: -0.6,
     fontWeight: FontWeight.w400,
     color: AppColors.texte,
-  );
-  static const note = TextStyle(
-    fontFamily: policeMain,
-    fontSize: 21,
-    height: 1.1,
-    fontWeight: FontWeight.w700,
-    color: AppColors.accent,
   );
   static const plat = TextStyle(
     fontFamily: policeTitres,
@@ -134,67 +148,33 @@ class RubriqueCarte extends StatelessWidget {
   }
 }
 
-/// En-tête d'une page intérieure : le logo ramène à la couverture
-/// (même libellé qu'avant : « Menu principal »), une note manuscrite et le
-/// titre de la page.
+/// En-tête d'un écran intérieur : le titre et le logo, qui ramène au menu
+/// principal (même libellé qu'avant : « Menu principal »).
 class EnTetePageCarte extends StatelessWidget {
-  final String note;
   final String titre;
-  final VoidCallback onRetour;
 
-  const EnTetePageCarte({
-    super.key,
-    required this.note,
-    required this.titre,
-    required this.onRetour,
-  });
+  const EnTetePageCarte({super.key, required this.titre});
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ExcludeSemantics(child: Text(note, style: StylesCarte.note)),
-              Semantics(
-                header: true,
-                child: Text(titre, style: StylesCarte.titre),
-              ),
-            ],
-          ),
-        ),
         IconButton(
           tooltip: 'Menu principal',
-          onPressed: onRetour,
+          onPressed: () => Navigator.pop(context),
           icon: Image.asset('assets/images/logo_mains.png', width: 30),
+        ),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(titre, style: StylesCarte.titre),
+          ),
         ),
       ],
     );
   }
-}
-
-/// Numéro de page en bas de page, décoratif.
-class PiedDePageCarte extends StatelessWidget {
-  final int numero;
-  const PiedDePageCarte(this.numero, {super.key});
-
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Center(
-      child: Text(
-        '— $numero —',
-        style: const TextStyle(
-          fontFamily: policeTitres,
-          fontStyle: FontStyle.italic,
-          fontSize: 13,
-          color: AppColors.texteAttenue,
-        ),
-      ),
-    ),
-  );
 }
 
 /// Pastille ronde « sceau » avec une icône bordeaux.
@@ -246,25 +226,4 @@ class _Pointilles extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Ligne verticale en tirets (couture de reliure).
-class TiretsVerticaux extends CustomPainter {
-  final Color couleur;
-  const TiretsVerticaux(this.couleur);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint()
-      ..color = couleur
-      ..strokeWidth = 1;
-    final x = size.width - 0.5;
-    for (var y = 0.0; y < size.height; y += 8) {
-      canvas.drawLine(Offset(x, y), Offset(x, math.min(y + 4, size.height)), p);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant TiretsVerticaux oldDelegate) =>
-      oldDelegate.couleur != couleur;
 }
