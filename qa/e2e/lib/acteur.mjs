@@ -80,16 +80,21 @@ export class Acteur {
 
   async seConnecter() {
     await this.page.getByRole('textbox').first().waitFor({ timeout: DELAI });
+    await this.remplirConnexion();
+    await this.cliquer('Se connecter');
+    await this.attendreTexte(`Bonjour ${this.compte.prenom}`);
+    await this.accueilCharge();
+  }
+
+  // Email puis mot de passe sur l'écran de connexion. Le mot de passe est
+  // atteint au clavier (Tab), seul moyen fiable avec Flutter 3.50 de quitter
+  // le champ email sans y laisser la saisie.
+  async remplirConnexion() {
     await this.saisir(this.page.getByRole('textbox').nth(0), this.compte.email);
-    // Mot de passe : on y passe au clavier (Tab), seul moyen fiable avec
-    // Flutter 3.50 de quitter le champ email sans y laisser la saisie.
     await this.page.waitForTimeout(300);
     await this.page.keyboard.press('Tab');
     await this.page.waitForTimeout(200);
     await this.page.keyboard.type(config.QA_MOT_DE_PASSE, { delay: 20 });
-    await this.cliquer('Se connecter');
-    await this.attendreTexte(`Bonjour ${this.compte.prenom}`);
-    await this.accueilCharge();
   }
 
   async fermer() { await this.contexte?.close().catch(() => {}); }
