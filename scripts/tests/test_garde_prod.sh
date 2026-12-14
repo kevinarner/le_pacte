@@ -84,17 +84,23 @@ if [ "${1:-}" = --validation-only ]; then
     id="CIBLE-$niveau-01"
     creer_paquet "$id" "$niveau"
     attendre "niveau $niveau : sans validation → refus" 1 "paquet non validé" -- "$CTRL" "$id"
-    attendre "niveau $niveau : Kevin seul → refus" 1 "Go d'Eliot obligatoire" -- "$CTRL" "$id" --enregistrer-go "Go $id" --par Kevin
+    attendre "niveau $niveau : non-fondateur → refus" 1 "pas un fondateur" -- "$CTRL" "$id" --enregistrer-go "Go $id" --par Martin
     [ ! -e "$R/supabase/changements/$id/validation.json" ] && reussi "niveau $niveau : refus sans création de validation" || rate "validation" "créée après refus"
     valider "$id" Eliot
     attendre "niveau $niveau : Eliot seul → OK" 0 "contrôles OK" -- "$CTRL" "$id"
     jq -e '.valide_par == ["Eliot"]' "$R/supabase/changements/$id/validation.json" >/dev/null && reussi "niveau $niveau : aucun approbateur ajouté" || rate "approbateurs" "inattendus"
     attendre "niveau $niveau : hors session → aucun envoi" 3 "absent" -- "$PORTE" "$id" "$(empreinte "$id")"
-    # Une validation commitée sans Eliot doit aussi être refusée à la lecture.
+    # Une validation commitée sans fondateur doit aussi être refusée à la lecture.
     d="$R/supabase/changements/$id"
-    jq '.valide_par = ["Kevin"]' "$d/validation.json" > "$T/v" && mv "$T/v" "$d/validation.json"
-    git -C "$R" commit -qam "validation sans Eliot"
-    attendre "niveau $niveau : validation sans Eliot → refus" 1 "Go d'Eliot obligatoire" -- "$CTRL" "$id"
+    jq '.valide_par = ["Martin"]' "$d/validation.json" > "$T/v" && mv "$T/v" "$d/validation.json"
+    git -C "$R" commit -qam "validation sans fondateur"
+    attendre "niveau $niveau : validation sans fondateur → refus" 1 "approbateurs invalides" -- "$CTRL" "$id"
+    # Le Go de Kevin seul suffit (D-029).
+    id="CIBLE-$niveau-04"
+    creer_paquet "$id" "$niveau"
+    valider "$id" Kevin
+    attendre "niveau $niveau : Kevin seul → OK" 0 "contrôles OK" -- "$CTRL" "$id"
+    jq -e '.valide_par == ["Kevin"]' "$R/supabase/changements/$id/validation.json" >/dev/null && reussi "niveau $niveau : Kevin seul, aucun approbateur ajouté" || rate "approbateurs" "inattendus"
   done
   creer_paquet CIBLE-02-02 2; valider CIBLE-02-02 Kevin Eliot
   attendre "Kevin et Eliot : approbations explicites acceptées" 0 "contrôles OK" -- "$CTRL" CIBLE-02-02
@@ -274,15 +280,15 @@ casser TEST-14 "sha256 absent → refus" "sha256 manquant" 'jq "del(.etapes[0].s
 
 creer_paquet TEST-20 2
 attendre "niveau 2 sans Go → refus" 1 "paquet non validé" -- "$CTRL" TEST-20
-attendre "niveau 2 avec Kevin seul → refus à l'enregistrement" 1 "Go d'Eliot obligatoire" -- "$CTRL" TEST-20 --enregistrer-go "Go TEST-20" --par Kevin
+attendre "niveau 2 avec un non-fondateur → refus à l'enregistrement" 1 "pas un fondateur" -- "$CTRL" TEST-20 --enregistrer-go "Go TEST-20" --par Martin
 [ ! -e "$R/supabase/changements/TEST-20/validation.json" ] \
   && reussi "Go refusé : aucune validation créée" || rate "Go refusé" "validation créée"
 # Même refus pour une validation écrite à la main et commitée.
 E20="$(empreinte TEST-20)"
 jq -n --arg e "$("$CTRL" TEST-20 --avant-go | sed -n 's/^  empreinte  : //p')" \
-  '{id:"TEST-20", go:"Go TEST-20", empreinte_paquet:$e, valide_par:["Kevin"]}' > "$R/supabase/changements/TEST-20/validation.json"
-git -C "$R" add -A && git -C "$R" commit -qm "validation Kevin seul"
-attendre "niveau 2 sans validation d'Eliot → refus par la porte" 1 "Go d'Eliot obligatoire" -- "$PORTE" TEST-20 "$E20"
+  '{id:"TEST-20", go:"Go TEST-20", empreinte_paquet:$e, valide_par:["Martin"]}' > "$R/supabase/changements/TEST-20/validation.json"
+git -C "$R" add -A && git -C "$R" commit -qm "validation sans fondateur"
+attendre "niveau 2 sans Go d'un fondateur → refus par la porte" 1 "approbateurs invalides" -- "$PORTE" TEST-20 "$E20"
 creer_paquet TEST-21 2; valider TEST-21 Eliot
 attendre "niveau 2 avec Eliot seul → contrôle OK" 0 "contrôles OK" -- "$CTRL" TEST-21
 demarrer_serveur ok
@@ -298,8 +304,9 @@ jq -e '.valide_par == ["Eliot"]' "$R/supabase/changements/TEST-21/validation.jso
 creer_paquet TEST-23 2; valider TEST-23 Kevin Eliot
 attendre "niveau 2 avec Kevin et Eliot réellement enregistrés → OK" 0 "contrôles OK" -- "$CTRL" TEST-23
 creer_paquet TEST-24 1
-attendre "niveau 1 avec Kevin seul → refus" 1 "Go d'Eliot obligatoire" -- "$CTRL" TEST-24 --enregistrer-go "Go TEST-24" --par Kevin
 attendre "approbateur dupliqué → refus" 1 "dupliqués" -- "$CTRL" TEST-24 --enregistrer-go "Go TEST-24" --par Eliot --par Eliot
+valider TEST-24 Kevin
+attendre "niveau 1 avec Kevin seul → contrôle OK" 0 "contrôles OK" -- "$CTRL" TEST-24
 creer_paquet TEST-22 2
 jq 'del(.sauvegardes)' "$R/supabase/changements/TEST-22/manifeste.json" > "$T/m" && mv "$T/m" "$R/supabase/changements/TEST-22/manifeste.json"
 rm "$R/supabase/changements/TEST-22/sauvegarde.sql"; git -C "$R" add -A; git -C "$R" commit -qm x

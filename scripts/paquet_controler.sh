@@ -5,7 +5,7 @@
 #       contrôle le paquet (format, artefacts, SHA-256, commit) et affiche son
 #       empreinte : à présenter avec le paquet pour obtenir « Go <ID> ».
 #   scripts/paquet_controler.sh <ID> --enregistrer-go "Go <ID>" --par <Prénom> [--par <Prénom>]
-#       après le Go écrit par Eliot dans la conversation : crée
+#       après le Go écrit par Kevin ou Eliot dans la conversation : crée
 #       validation.json pour l'empreinte actuelle (à committer ensuite).
 #       --par est DÉCLARATIF : il trace qui a donné le Go, il n'authentifie
 #       personne. Le contrôle humain effectif est le clic d'approbation que

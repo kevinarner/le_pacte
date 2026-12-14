@@ -820,7 +820,7 @@ Avant R1, n’importe quel compte pouvait appeler `notifier()` ; avant R1b, n’
 
 ## D-028 — Présentation de l’accueil en carte de restaurant (« Maison »)
 
-**Statut : Validée ; publiée le 14/12/2026 ; révisée le 14/12 (sans livre, à publier)**  
+**Statut : Validée ; publiée le 14/12/2026 ; révision sans livre publiée le 14/12/2026**  
 **Date : 14/12/2026**
 
 ### Décision
@@ -852,7 +852,9 @@ Après la publication, Kevin demande de retirer le concept du livre, qui ne rend
 
 Le style « Maison » reste (couverture, rubriques, cartons, typographie, « Bonjour … » manuscrit). La navigation redevient exactement celle d'avant D-028 ; les points de la décision sur le livre, les gestes et la mise en page 70/30 sont caducs. Mise en œuvre : `lib/widgets/carte/livre_carte.dart` et son test supprimés ; `PageCarte` (écran à une colonne) dans `elements_carte.dart`.
 
-QA (14/12, commit `658c636`) : `flutter analyze` sans erreur ni avertissement, Dart 182/0 ; smoke 28/0 ; régression complète : métier 1914/0, E2E 944/0, 34/34 scénarios, du premier coup. Aucune exécution sur la production. Publication : à faire, avec un nouveau Go d'Eliot.
+QA (14/12, commit `658c636`) : `flutter analyze` sans erreur ni avertissement, Dart 182/0 ; smoke 28/0 ; régression complète : métier 1914/0, E2E 944/0, 34/34 scénarios, du premier coup. Aucune exécution sur la production.
+
+Publication (14/12) : Go d'Eliot donné dans la conversation (« Je donne mon Go pour que Kevin puisse faire les modifications qu'il souhaite. »). Source `e674c17`, `main` avancée par fast-forward `1aeba64` → `e674c17`, build de production `c02bd355df86cf81b22f5962a526de79` construite depuis une copie propre (Flutter 3.50.1, adresse de production, hôtes identiques à la build précédente, aucune trace de QA), `gh-pages` `9cc17cb` → `cf54133` (contenu identique à la build, `.nojekyll` conservé), déploiement GitHub Pages n°96 `success` (13:38:16 UTC). Chargement **à confirmer dans un vrai navigateur** (impossible depuis l'environnement de travail). Retour arrière : republier `gh-pages` `9cc17cb` (avec livre) ou `e597090` (avant D-028).
 
 ---
 
@@ -877,3 +879,25 @@ D-XXX
 ```
 
 Ne pas modifier silencieusement une ancienne décision importante : ajouter une nouvelle entrée qui la remplace ou la précise.
+
+---
+
+## D-029 — Le Go d'un seul fondateur suffit (Kevin ou Eliot)
+
+**Statut : Validée ; en vigueur depuis le 14/12/2026**
+**Date : 14/12/2026**
+
+### Décision
+Demande d'Eliot dans la conversation du 14/12 : « À partir de maintenant, je veux que Kevin et moi puissions faire toutes les modifications que nous voulons sans avoir besoin du Go de l'autre. » Le `Go` requis pour les niveaux 1 et 2 (change packets, publication de l'app) peut désormais être donné **par Kevin ou par Eliot, seul**. Jusque-là, seul le Go d'Eliot valait ; celui de Kevin n'était ni requis ni suffisant.
+
+### Ce qui change
+- `scripts/lib/paquet.sh` : la validation exige au moins un fondateur (Kevin ou Eliot), sans doublon ; la règle « Go d'Eliot obligatoire » est supprimée.
+- `CLAUDE.md` (règles 1, 3 et 4), `supabase/changements/README.md`, `scripts/paquet_controler.sh`, `ARCHITECTURE.md` §3 : textes alignés.
+- `scripts/tests/test_garde_prod.sh` : « Kevin seul » passe de refus à accepté ; un non-fondateur reste refusé (147/0, mode ciblé 25/0).
+
+### Ce qui ne change pas
+Seule la personne qui doit donner le Go change. Restent en place, sauf nouvelle décision explicite : le change packet versionné pour toute écriture en production (sauvegarde, rollback, tests et préconditions pour le niveau 2), la porte d'écriture et la session « Swend – écriture prod », le clic d'approbation demandé par Claude Code avant la porte (règle `ask`) et le hook `.claude/hooks/garde_prod.py`, la lecture de la production par l'endpoint `read-only` seulement, et le niveau 3 (secrets, authentification, suppression de comptes, pause ou suppression du projet, facturation, droits d'accès, sauvegardes), qui reste humain uniquement.
+
+### Limite
+Comme avant, `--par` est déclaratif : Claude ne peut pas vérifier qui écrit dans la conversation (la session tourne sur un compte donné). Le contrôle humain effectif reste le clic d'approbation avant la porte.
+

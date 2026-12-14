@@ -45,8 +45,8 @@ Aucun autre fichier n'est admis dans le dossier.
 ```
 
 - `niveau` : 1 ou 2 (le niveau 3 n'est jamais un paquet, voir `CLAUDE.md`).
-  Niveaux 1 et 2 : Go d’Eliot obligatoire et suffisant. Kevin peut être
-  consulté, sans approbation bloquante. Niveau 2 : sauvegarde adaptée
+  Niveaux 1 et 2 : le Go de Kevin ou celui d’Eliot est obligatoire et
+  suffisant ; aucun des deux n’a besoin de l’approbation de l’autre (D-029). Niveau 2 : sauvegarde adaptée
   (`sauvegardes` non vide ou `sauvegarde_justification` motivée), rollback,
   tests et préconditions restent obligatoires. Le niveau 3 reste humain uniquement.
 - Étapes :
@@ -82,16 +82,16 @@ Le dossier `_modele/` contient un paquet vide à copier.
    calculer les SHA-256 (`sha256sum`), répéter le SQL en local (banc QA ou
    données fictives), vérifier les préconditions et documenter les résultats
    des tests, la sauvegarde adaptée et le rollback, puis committer. Le Go
-   d’Eliot ne dispense jamais de ces contrôles. Puis
+   d’un fondateur ne dispense jamais de ces contrôles. Puis
    `scripts/paquet_controler.sh <ID> --avant-go` affiche l'**empreinte** du
    paquet : sha256 de tous ses fichiers. Présenter le paquet et ses 12
    premiers caractères.
-2. **Go** : Eliot écrit `Go <ID>` dans la conversation. Puis
-   `scripts/paquet_controler.sh <ID> --enregistrer-go "Go <ID>" --par Eliot` écrit `validation.json` avec cette
+2. **Go** : Kevin ou Eliot écrit `Go <ID>` dans la conversation. Puis
+   `scripts/paquet_controler.sh <ID> --enregistrer-go "Go <ID>" --par <Kevin|Eliot>` écrit `validation.json` avec cette
    empreinte, à committer. Un paquet validé ne se modifie plus : toute
    correction = nouvel identifiant (`R1b-02`).
    **`--par` est déclaratif** : il trace qui a donné le Go, il **n'authentifie
-   personne**. Ajouter `--par Kevin` seulement si Kevin a réellement approuvé.
+   personne**. Ne nommer que le ou les fondateurs qui ont réellement approuvé.
    Les reçus reprennent uniquement les approbateurs enregistrés, sans ajout
    automatique. Claude ne peut pas vérifier qui a écrit dans la conversation,
    et rien n'empêche techniquement d'écrire `validation.json` à la main. Le

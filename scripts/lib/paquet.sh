@@ -184,14 +184,13 @@ paquet_controler() {
 
 # Même autorité pour l'enregistrement du Go et la lecture d'une validation.
 # Les noms sont déclaratifs : ne renseigner que les approbations réelles.
+# Depuis le 14/12 (D-029), le Go d'un seul fondateur, Kevin ou Eliot, suffit.
 paquet_controler_approbateurs() {
   local approbateurs="$1"
   jq -e 'type == "array" and length > 0 and
     all(.[]; . == "Eliot" or . == "Kevin") and
     (length == (unique | length))' <<<"$approbateurs" >/dev/null \
     || paquet_refus "validation : approbateurs invalides ou dupliqués (Eliot, Kevin)"
-  jq -e 'index("Eliot") != null' <<<"$approbateurs" >/dev/null \
-    || paquet_refus "validation : Go d'Eliot obligatoire pour les niveaux 1 et 2"
 }
 
 # Plan d'exécution lisible, une ligne par étape : « N. nom — type [fonction] —
