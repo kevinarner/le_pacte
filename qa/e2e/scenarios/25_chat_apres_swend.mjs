@@ -150,9 +150,10 @@ export default {
       await eliot.accueil();
       await ex.verifierTexte(eliot, /Messages\s+1/, 'Eliot : pastille « 1 » sur « Messages »');
       await eliot.cliquer(/^Messages/);
-      await eliot.attendreTexte('Après le Swend · Au père Lapin');
+      await eliot.attendreTexte(/Après le Swend avec David et Kevin/);
+      await ex.verifierTexte(eliot, /Après le Swend avec David et Kevin/, 'Eliot : « Messages » : classé sous son Swend');
+      await ex.verifierTexte(eliot, 'Au père Lapin', 'Eliot : « Messages » : le restaurant sous la conversation');
       await ex.verifierTexte(eliot, '● Kevin t’a écrit', 'Eliot : « Messages » : conversation non lue');
-      await ex.verifierTexte(eliot, /David et Kevin/, 'Eliot : « Messages » : avec David et Kevin');
       await ex.verifierAbsent(eliot, 'Quelle soirée', 'Eliot : « Messages » : jamais le contenu');
       await eliot.cliquer('Menu principal');
     });

@@ -89,6 +89,12 @@ String formaterJourCourtChiffres(DateTime instant) {
   return '${d.day}/${d.month}/${d.year}';
 }
 
+/// « 17/11 », « 9/01 » (jour de Paris d'un instant)
+String formaterJourMoisChiffres(DateTime instant) {
+  final d = enParis(instant);
+  return '${d.day}/${d.month.toString().padLeft(2, '0')}';
+}
+
 /// « 17 novembre » (jour de Paris d'un instant)
 String formaterJourEtMois(DateTime instant) {
   final d = enParis(instant);

@@ -11,9 +11,10 @@ import '../detail_pacte/chat_apres_swend_screen.dart';
 import '../detail_pacte/chat_screen.dart';
 
 /// « Messages » (D-030) : les conversations existantes de mes Swends,
-/// regroupées. Chacune reste celle d'un Swend (PRODUCT_RULES §9) : on ne
-/// démarre pas de conversation d'ici, on ouvre celles qui existent, comme
-/// depuis l'accueil ou la fiche du Swend.
+/// classées par Swend : un titre par Swend, ses conversations dessous.
+/// Chacune reste celle d'un Swend (PRODUCT_RULES §9) : on ne démarre pas de
+/// conversation d'ici, on ouvre celles qui existent, comme depuis l'accueil
+/// ou la fiche du Swend.
 class MessagesScreen extends StatefulWidget {
   final VoidCallback onChanged;
 
@@ -24,7 +25,7 @@ class MessagesScreen extends StatefulWidget {
 }
 
 class _MessagesScreenState extends State<MessagesScreen> {
-  List<EntreeMessages>? entrees;
+  List<GroupeMessages>? groupes;
   String? erreur;
 
   @override
@@ -49,8 +50,9 @@ class _MessagesScreenState extends State<MessagesScreen> {
           : await PacteRepository.mesPactes();
       if (!mounted) return;
       setState(
-        () =>
-            entrees = entreesMessages(fils: fils, chats: chats, pactes: pactes),
+        () => groupes = groupesMessages(
+          entreesMessages(fils: fils, chats: chats, pactes: pactes),
+        ),
       );
     } catch (e) {
       if (!mounted) return;
@@ -74,7 +76,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final liste = entrees;
+    final liste = groupes;
     final Widget corps = erreur != null
         ? Center(
             child: Padding(
@@ -121,7 +123,15 @@ class _MessagesScreenState extends State<MessagesScreen> {
         : ListView(
             padding: margesPageCarte.copyWith(top: 14),
             children: [
-              for (final e in liste) ...[_ligne(e), const SizedBox(height: 10)],
+              for (final (i, g) in liste.indexed) ...[
+                if (i > 0) const SizedBox(height: 14),
+                RubriqueCarte(g.titre),
+                const SizedBox(height: 12),
+                for (final e in g.entrees) ...[
+                  _ligne(e),
+                  const SizedBox(height: 10),
+                ],
+              ],
             ],
           );
 
@@ -169,8 +179,10 @@ class _MessagesScreenState extends State<MessagesScreen> {
                     color: AppColors.texte,
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(e.contexte, style: StylesCarte.detail),
+                if (e.detail != null) ...[
+                  const SizedBox(height: 2),
+                  Text(e.detail!, style: StylesCarte.detail),
+                ],
                 if (e.nouveau != null) ...[
                   const SizedBox(height: 4),
                   Text(

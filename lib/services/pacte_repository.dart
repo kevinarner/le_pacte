@@ -805,7 +805,7 @@ class PacteRepository {
     final rows = await _client
         .from('remplacants')
         .select(
-          'id, cote, prenom, nom, telephone, profil_id, '
+          'id, pacte_id, cote, prenom, nom, telephone, profil_id, '
           'pactes(initiateur_nom, destinataire_nom, date_retenue)',
         )
         .not('profil_id', 'is', null)
@@ -908,6 +908,7 @@ class PacteRepository {
           dateConcernee: dateRetenue != null ? lireInstant(dateRetenue) : null,
           restaurantNom: restau.nom,
           autrePartieNom: autrePartieNom,
+          pacteId: r['pacte_id'] as String?,
         ),
       );
     }

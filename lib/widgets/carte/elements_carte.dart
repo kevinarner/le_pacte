@@ -126,23 +126,36 @@ class RubriqueCarte extends StatelessWidget {
       header: true,
       label: texte,
       excludeSemantics: true,
-      child: Row(
-        children: [
-          const Expanded(child: Divider(color: AppColors.outline, height: 1)),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Text(
-              texte.toUpperCase(),
-              style: const TextStyle(
-                fontFamily: policeTexte,
-                fontSize: 12,
-                letterSpacing: 1.9,
-                color: AppColors.accent,
+      // Le titre prend la largeur dont il a besoin (les filets se partagent
+      // le reste) ; un titre long (« Après le Swend avec David et Kevin ·
+      // 13/10 ») passe à la ligne en gardant un filet de chaque côté.
+      child: LayoutBuilder(
+        builder: (context, c) => Row(
+          children: [
+            const Expanded(child: Divider(color: AppColors.outline, height: 1)),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: c.maxWidth.isFinite
+                    ? c.maxWidth - 48
+                    : double.infinity,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  texte.toUpperCase(),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: policeTexte,
+                    fontSize: 12,
+                    letterSpacing: 1.9,
+                    color: AppColors.accent,
+                  ),
+                ),
               ),
             ),
-          ),
-          const Expanded(child: Divider(color: AppColors.outline, height: 1)),
-        ],
+            const Expanded(child: Divider(color: AppColors.outline, height: 1)),
+          ],
+        ),
       ),
     );
   }

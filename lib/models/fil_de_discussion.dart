@@ -51,6 +51,10 @@ class FilDeDiscussion {
   /// David · ...") sur l'accueil.
   final String? autrePartieNom;
 
+  /// Le Swend (pacte) de cette conversation — regroupe les conversations
+  /// par Swend sur l'écran « Messages ». Nul si inconnu.
+  final String? pacteId;
+
   FilDeDiscussion({
     required this.remplacantId,
     required this.nomInterlocuteur,
@@ -65,5 +69,6 @@ class FilDeDiscussion {
     this.dateConcernee,
     this.restaurantNom,
     this.autrePartieNom,
+    this.pacteId,
   });
 }
