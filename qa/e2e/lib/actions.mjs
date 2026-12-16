@@ -36,7 +36,7 @@ export async function ouvrirModifierMaListe(a, motif = /Swend avec/) {
 // ouEtQuand : vérifications facultatives sur l'étape « Où et quand ».
 export async function creerSwend(a, { prenom, nom, tel, personnes, ouEtQuand }) {
   await a.accueil({ rafraichir: false });
-  await a.cliquer('Créer un Swend');
+  await a.cliquer('Proposer un Swend');
   await a.taper('Prénom', prenom);
   await a.taper('Nom', nom);
   await a.taper('Numéro de mobile', tel);

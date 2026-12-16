@@ -130,7 +130,7 @@ export default {
       const avant = sql(`select count(*) from pactes`);
       const d1 = david;
       await d1.accueil({ rafraichir: false });
-      await d1.cliquer('Créer un Swend');
+      await d1.cliquer('Proposer un Swend');
       await d1.taper('Prénom', 'Eliot');
       await d1.taper('Nom', 'Martin');
       await d1.taper('Numéro de mobile', COMPTES.eliot.tel);

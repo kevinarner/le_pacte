@@ -16,7 +16,7 @@ export default {
     const eliot = await ex.eliot();
 
     await ex.etape('Étape "Avec qui ?" : numéros refusés', async () => {
-      await eliot.cliquer('Créer un Swend');
+      await eliot.cliquer('Proposer un Swend');
       await eliot.taper('Prénom', 'David');
       await eliot.taper('Nom', 'Schlang');
       await eliot.taper('Numéro de mobile', '01 23 45 67 89');

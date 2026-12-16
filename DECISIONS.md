@@ -903,7 +903,7 @@ Comme avant, `--par` est déclaratif : Claude ne peut pas vérifier qui écrit d
 
 ---
 
-## D-030 — Menu de l'accueil : « Mes Swends », « Messages », « Mon profil »
+## D-030 — Accueil : menu « Mes Swends » et « Messages », « Profil » en bas, carton sans Swend, « Proposer un Swend »
 
 **Statut : Validée (Kevin, 14/12/2026) ; implémentée, non publiée**
 **Date : 14/12/2026**
@@ -916,7 +916,9 @@ Demande de Kevin (capture de la carte « Maison ») : la rubrique « AU MENU » 
 ### Règles
 - « Messages » : conversations d'imprévu d'un Swend pas encore passé où un message a été écrit ou un événement s'est produit ; chats après le Swend et d'annulation encore ouverts. Les conversations avec du nouveau d'abord (« ● Nouveau message », « ● David t'a écrit », « ● Kevin a accepté. », « ● Alors, ce Swend ? »), puis les plus récentes. Chaque ligne : avec qui, puis le Swend (« Swend avec David · 13 janvier à 20h30 », « Après le Swend · Au père Lapin · 13 janvier »). Jamais le contenu d'un message. Aucune conversation ne se démarre d'ici ; on ouvre exactement les mêmes écrans que depuis l'accueil ou la fiche.
 - Pastille de « Messages » sur l'accueil : nombre de conversations avec du nouveau, compté comme dans l'écran.
-- « Mon profil » remplace la ligne discrète « Profil » en bas de l'accueil ; il est maintenant dans le menu, avant « ON COMPTE SUR TOI ».
+- Révision de Kevin (16/12) : le menu ne contient que « Mes Swends » et « Messages ». « Profil » garde son apparence d'origine (icône et texte discrets, atténués) mais se place **en bas au milieu de l'accueil**, l'icône centrée au-dessus du mot ; il reste en bas de l'écran quand le contenu est court et suit le contenu quand celui-ci défile.
+- Révision de Kevin (16/12) : sans Swend à venir, l'accueil affiche **le même carton** que « TON PROCHAIN SWEND » (penché, avec le sceau) : « AUCUN SWEND À L'HORIZON » / « [Prénom], à qui dois-tu un repas ? » / « Propose des dates à quelqu'un qui compte, et scellez votre Swend. » ; le toucher ouvre la création d'un Swend. Le texte « TON PROCHAIN SWEND » n'apparaît que s'il y a un prochain Swend.
+- Révision de Kevin (16/12) : le bouton « Créer un Swend » de l'accueil devient **« Proposer un Swend »** (choisi parmi des propositions ; même écran de création).
 - « Mes Swends » : pastille des actions à faire, inchangée ; plus de « N à venir ».
 
 ### Mise en œuvre

@@ -134,7 +134,7 @@ export class Acteur {
   async accueilCharge() {
     // Le menu est là ; les données sont chargées quand plus aucune requête
     // n'est en cours (le nombre « à venir » n'est plus affiché, D-030).
-    await this.attendreTexte('Mon profil');
+    await this.attendreTexte('Profil');
     await this.attendreCalme();
   }
 
@@ -212,7 +212,7 @@ export class Acteur {
   }
   async positionY(t) { return (await this.element(t).boundingBox())?.y; }
   async estSurAccueil() {
-    return (await this.voit(`Bonjour ${this.compte.prenom}`)) && (await this.page.getByRole('button', { name: 'Créer un Swend', exact: true }).count()) > 0;
+    return (await this.voit(`Bonjour ${this.compte.prenom}`)) && (await this.page.getByRole('button', { name: 'Proposer un Swend', exact: true }).count()) > 0;
   }
   // Revient à l'écran d'accueil en naviguant dans l'app (même session, pas de
   // reconnexion). Avec rafraichir, fait un aller-retour par "Mes Swends" :

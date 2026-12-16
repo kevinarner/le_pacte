@@ -479,12 +479,14 @@ De haut en bout d'écran :
 1. « Bonjour [Prénom] ».
 2. Les demandes qui attendent une réponse (« UNE DEMANDE T'ATTEND »).
 3. Les boxes non lues (messages, ou actions qui me concernent).
-4. « TON PROCHAIN SWEND ».
-5. « Créer un Swend ».
+4. « TON PROCHAIN SWEND », ou, sans Swend à venir, le même carton
+   « AUCUN SWEND À L'HORIZON » qui invite à en faire un (D-030).
+5. « Proposer un Swend » (création d'un Swend).
 6. « AU MENU » (D-030) : « Mes Swends » (pastille s'il y a une action à
-   faire), « Messages » (pastille : conversations avec du nouveau), « Mon
-   profil ». Le nombre de Swends à venir n'est plus affiché.
+   faire) et « Messages » (pastille : conversations avec du nouveau). Le
+   nombre de Swends à venir n'est plus affiché.
 7. « ON COMPTE SUR TOI ».
+8. « Profil », discret, en bas au milieu.
 
 Le profil contient aussi « Aide / Nous contacter » (suggestion de restaurant,
 message au support).

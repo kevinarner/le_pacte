@@ -219,100 +219,107 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
     // le prochain Swend.
     final apresSwend = cartesAccueilApresSwend(mesChatsApres ?? const []);
 
+    // « Profil » reste en bas de l'écran, au milieu, quand le contenu est
+    // court ; il suit le contenu quand celui-ci défile.
     return Material(
       type: MaterialType.transparency,
-      child: SingleChildScrollView(
-        padding: margesPageCarte,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SizedBox(height: 6),
-            Center(
-              child: Image.asset('assets/images/logo_mains.png', width: 44),
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child: Image.asset(
-                'assets/images/logo_swend_wordmark.png',
-                width: 120,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Center(
-              child: Transform.rotate(
-                angle: -3 * math.pi / 180,
-                child: Text(
-                  'Bonjour ${AppStore.moi.prenom}',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: policeMain,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 26,
-                    height: 1.1,
-                    color: AppColors.accent,
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: margesPageCarte,
+            sliver: SliverFillRemaining(
+              hasScrollBody: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 6),
+                  Center(
+                    child: Image.asset(
+                      'assets/images/logo_mains.png',
+                      width: 44,
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 8),
+                  Center(
+                    child: Image.asset(
+                      'assets/images/logo_swend_wordmark.png',
+                      width: 120,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Center(
+                    child: Transform.rotate(
+                      angle: -3 * math.pi / 180,
+                      child: Text(
+                        'Bonjour ${AppStore.moi.prenom}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontFamily: policeMain,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 26,
+                          height: 1.1,
+                          color: AppColors.accent,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  for (final (p, v) in demandes) ...[
+                    _carteDemande(p, v),
+                    const SizedBox(height: 12),
+                  ],
+                  for (final fil in nonLus) ...[
+                    _carteMessage(fil),
+                    const SizedBox(height: 12),
+                  ],
+                  for (final chat in apresSwend) ...[
+                    _carteApresSwend(chat),
+                    const SizedBox(height: 12),
+                  ],
+                  const SizedBox(height: 4),
+                  prochain != null
+                      ? _cartePlusProche(prochain)
+                      : _carteAucunSwend(),
+                  const SizedBox(height: 18),
+                  FilledButton.icon(
+                    onPressed: () => _ouvrir(const CreerPacteScreen()),
+                    icon: const Icon(Icons.add, size: 20),
+                    label: const Text('Proposer un Swend'),
+                  ),
+                  const SizedBox(height: 22),
+                  const RubriqueCarte('Au menu'),
+                  const SizedBox(height: 6),
+                  _plat(
+                    icone: Icons.favorite_outline,
+                    titre: 'Mes Swends',
+                    pastille: _nombreActionsRequises,
+                    onTap: () =>
+                        _ouvrir(AccueilScreen(onChanged: widget.onChanged)),
+                  ),
+                  _plat(
+                    icone: Icons.chat_bubble_outline,
+                    titre: 'Messages',
+                    pastille: _conversationsNonLues,
+                    onTap: () =>
+                        _ouvrir(MessagesScreen(onChanged: widget.onChanged)),
+                  ),
+                  if (onCompteSurMoi.isNotEmpty) ...[
+                    const SizedBox(height: 18),
+                    const RubriqueCarte('ON COMPTE SUR TOI'),
+                    const SizedBox(height: 10),
+                    for (final (p, v) in onCompteSurMoi) ...[
+                      _carteOnCompteSurMoi(p, v),
+                      const SizedBox(height: 10),
+                    ],
+                  ],
+                  const Spacer(),
+                  const SizedBox(height: 18),
+                  Center(child: _lienProfil()),
+                ],
               ),
             ),
-            const SizedBox(height: 18),
-            for (final (p, v) in demandes) ...[
-              _carteDemande(p, v),
-              const SizedBox(height: 12),
-            ],
-            for (final fil in nonLus) ...[
-              _carteMessage(fil),
-              const SizedBox(height: 12),
-            ],
-            for (final chat in apresSwend) ...[
-              _carteApresSwend(chat),
-              const SizedBox(height: 12),
-            ],
-            if (prochain != null) ...[
-              const SizedBox(height: 4),
-              _cartePlusProche(prochain),
-              const SizedBox(height: 18),
-            ],
-            FilledButton.icon(
-              onPressed: () => _ouvrir(const CreerPacteScreen()),
-              icon: const Icon(Icons.add, size: 20),
-              label: const Text('Créer un Swend'),
-            ),
-            const SizedBox(height: 22),
-            const RubriqueCarte('Au menu'),
-            const SizedBox(height: 6),
-            _plat(
-              icone: Icons.favorite_outline,
-              titre: 'Mes Swends',
-              pastille: _nombreActionsRequises,
-              onTap: () => _ouvrir(AccueilScreen(onChanged: widget.onChanged)),
-            ),
-            _plat(
-              icone: Icons.chat_bubble_outline,
-              titre: 'Messages',
-              pastille: _conversationsNonLues,
-              onTap: () => _ouvrir(MessagesScreen(onChanged: widget.onChanged)),
-            ),
-            _plat(
-              icone: Icons.person_outline,
-              titre: 'Mon profil',
-              onTap: () => _ouvrir(
-                ProfilScreen(
-                  onDeconnexion: widget.onDeconnexion,
-                  onChanged: widget.onChanged,
-                ),
-              ),
-            ),
-            if (onCompteSurMoi.isNotEmpty) ...[
-              const SizedBox(height: 18),
-              const RubriqueCarte('ON COMPTE SUR TOI'),
-              const SizedBox(height: 10),
-              for (final (p, v) in onCompteSurMoi) ...[
-                _carteOnCompteSurMoi(p, v),
-                const SizedBox(height: 10),
-              ],
-            ],
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -325,6 +332,69 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
               ? pacte.destinataire.nomTitulaire
               : pacte.initiateur.nomTitulaire)
         : v.coteAutreParticipant!.nomTitulaire;
+    return _cartonSceau(
+      onTap: () => _ouvrir(DetailPacteScreen(pacte: pacte)),
+      contenu: [
+        const Text(
+          'TON PROCHAIN SWEND',
+          textAlign: TextAlign.center,
+          style: StylesCarte.etiquette,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          formaterDateEtHeure(pacte.dateRetenue!),
+          textAlign: TextAlign.center,
+          style: _styleCarton,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'Avec $autreNom'
+          '${pacte.restaurantRetenu != null ? ' · ${pacte.restaurantRetenu!.nom}' : ''}',
+          textAlign: TextAlign.center,
+          style: StylesCarte.detail,
+        ),
+      ],
+    );
+  }
+
+  static const _styleCarton = TextStyle(
+    fontFamily: policeTitres,
+    fontSize: 18,
+    height: 1.25,
+    color: AppColors.texte,
+  );
+
+  /// Aucun Swend à venir : le même carton, qui invite à en faire un.
+  Widget _carteAucunSwend() {
+    return _cartonSceau(
+      onTap: () => _ouvrir(const CreerPacteScreen()),
+      contenu: [
+        const Text(
+          'AUCUN SWEND À L’HORIZON',
+          textAlign: TextAlign.center,
+          style: StylesCarte.etiquette,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          '${AppStore.moi.prenom}, à qui dois-tu un repas ?',
+          textAlign: TextAlign.center,
+          style: _styleCarton,
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Propose des dates à quelqu’un qui compte, et scellez votre Swend.',
+          textAlign: TextAlign.center,
+          style: StylesCarte.detail,
+        ),
+      ],
+    );
+  }
+
+  /// Carton posé de biais, avec le sceau Swend dans le coin.
+  Widget _cartonSceau({
+    required List<Widget> contenu,
+    required VoidCallback onTap,
+  }) {
     return Transform.rotate(
       angle: -2 * math.pi / 180,
       child: Stack(
@@ -343,34 +413,8 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
             child: CartonCarte(
               rayon: BorderRadius.circular(4),
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-              onTap: () => _ouvrir(DetailPacteScreen(pacte: pacte)),
-              child: Column(
-                children: [
-                  const Text(
-                    'TON PROCHAIN SWEND',
-                    textAlign: TextAlign.center,
-                    style: StylesCarte.etiquette,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    formaterDateEtHeure(pacte.dateRetenue!),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: policeTitres,
-                      fontSize: 18,
-                      height: 1.25,
-                      color: AppColors.texte,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Avec $autreNom'
-                    '${pacte.restaurantRetenu != null ? ' · ${pacte.restaurantRetenu!.nom}' : ''}',
-                    textAlign: TextAlign.center,
-                    style: StylesCarte.detail,
-                  ),
-                ],
-              ),
+              onTap: onTap,
+              child: Column(children: contenu),
             ),
           ),
           Positioned(
@@ -597,6 +641,38 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
     fils: mesFils ?? const [],
     chats: mesChatsApres ?? const [],
   ).where((e) => e.nonLu).length;
+
+  /// « Profil » : discret, comme avant le menu (icône et texte atténués),
+  /// en bas au milieu de l'accueil, l'icône centrée au-dessus du mot.
+  Widget _lienProfil() {
+    return InkWell(
+      borderRadius: BorderRadius.circular(radiusCarte),
+      onTap: () => _ouvrir(
+        ProfilScreen(
+          onDeconnexion: widget.onDeconnexion,
+          onChanged: widget.onChanged,
+        ),
+      ),
+      child: const Padding(
+        padding: EdgeInsets.symmetric(vertical: 6, horizontal: 14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.person_outline, size: 22, color: AppColors.texteAttenue),
+            SizedBox(height: 2),
+            Text(
+              'Profil',
+              style: TextStyle(
+                fontFamily: policeTitres,
+                fontSize: 15,
+                color: AppColors.texteAttenue,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   /// Une entrée du menu de la carte : pastille, titre, puis le nombre de
   /// choses à voir s'il y en a, sinon un chevron.

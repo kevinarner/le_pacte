@@ -148,7 +148,7 @@ export default {
 
       const kevin = await ex.kevin();
       await kevin.accueil();
-      await kevin.cliquer('Créer un Swend');
+      await kevin.cliquer('Proposer un Swend');
       await kevin.attendreCalme();
       await ex.verifier('app de Kevin : la base lui répond « aucune limite »',
         () => reponses(kevin, /\/rpc\/date_minimale_nouveau_swend/).some((r) => r.corps.trim() === 'null'));
