@@ -929,3 +929,5 @@ Banc QA : les vérifications E2E qui lisaient « N à venir » sur l'accueil ne 
 
 Résultats (14/12, commit `f28b8f9`) : `flutter analyze` sans erreur ni avertissement ; Dart 187/0 (dont 5 tests de la liste) ; smoke 28/0 ; régression complète : métier 1934/0, E2E 948/0, 34/34 scénarios, du premier coup. Aucune exécution sur la production.
 
+Révision du 16/12 (commit `3655e67`) : smoke 28/0 ; régression complète : métier 1934/0, E2E 948/0, 34/34 scénarios (un premier passage à 30/34 venait de l'attente de chargement du banc sur « Profil », hors de l'écran sur un accueil chargé : attente sur « Bonjour [Prénom] », les 4 scénarios repris et réussis, puis régression complète verte).
+
