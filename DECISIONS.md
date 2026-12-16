@@ -905,7 +905,7 @@ Comme avant, `--par` est déclaratif : Claude ne peut pas vérifier qui écrit d
 
 ## D-030 — Accueil : menu « Mes Swends » et « Messages », « Profil » en bas, carton sans Swend, « Proposer un Swend »
 
-**Statut : Validée (Kevin, 14/12/2026) ; implémentée, non publiée**
+**Statut : Validée (Kevin, 14/12/2026) ; publiée le 16/12/2026**
 **Date : 14/12/2026**
 
 ### Décision
@@ -930,4 +930,6 @@ Banc QA : les vérifications E2E qui lisaient « N à venir » sur l'accueil ne 
 Résultats (14/12, commit `f28b8f9`) : `flutter analyze` sans erreur ni avertissement ; Dart 187/0 (dont 5 tests de la liste) ; smoke 28/0 ; régression complète : métier 1934/0, E2E 948/0, 34/34 scénarios, du premier coup. Aucune exécution sur la production.
 
 Révision du 16/12 (commit `3655e67`) : smoke 28/0 ; régression complète : métier 1934/0, E2E 948/0, 34/34 scénarios (un premier passage à 30/34 venait de l'attente de chargement du banc sur « Profil », hors de l'écran sur un accueil chargé : attente sur « Bonjour [Prénom] », les 4 scénarios repris et réussis, puis régression complète verte).
+
+Publication (16/12) : Go de Kevin dans la conversation (« Oui », règle D-029). Source `e7c64b9`, `main` avancée par fast-forward `bd8b5a5` → `e7c64b9`, build de production construite depuis une copie propre (Flutter 3.50.1, adresse de production, hôtes identiques à la build précédente, aucune trace de QA), `gh-pages` `cf54133` → `58d5b6b` (contenu identique à la build, `.nojekyll` conservé), déploiement GitHub Pages n°97 `success` (12:19:04 UTC). Chargement à confirmer dans un vrai navigateur. Retour arrière : republier `gh-pages` `cf54133`.
 
