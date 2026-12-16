@@ -221,105 +221,115 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
 
     // « Profil » reste en bas de l'écran, au milieu, quand le contenu est
     // court ; il suit le contenu quand celui-ci défile.
+    // (Hauteur minimale = l'écran, contenu et « Profil » répartis aux deux
+    // extrémités : pas de calcul de hauteur intrinsèque, qui faisait défiler
+    // un accueil court.)
     return Material(
       type: MaterialType.transparency,
-      child: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: margesPageCarte,
-            sliver: SliverFillRemaining(
-              hasScrollBody: false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 6),
-                  Center(
-                    child: Image.asset(
-                      'assets/images/logo_mains.png',
-                      width: 44,
+      child: LayoutBuilder(
+        builder: (context, contraintes) => SingleChildScrollView(
+          padding: margesPageCarte,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: contraintes.maxHeight - margesPageCarte.vertical,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 6),
+                    Center(
+                      child: Image.asset(
+                        'assets/images/logo_mains.png',
+                        width: 44,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Center(
-                    child: Image.asset(
-                      'assets/images/logo_swend_wordmark.png',
-                      width: 120,
+                    const SizedBox(height: 8),
+                    Center(
+                      child: Image.asset(
+                        'assets/images/logo_swend_wordmark.png',
+                        width: 120,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Center(
-                    child: Transform.rotate(
-                      angle: -3 * math.pi / 180,
-                      child: Text(
-                        'Bonjour ${AppStore.moi.prenom}',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontFamily: policeMain,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 26,
-                          height: 1.1,
-                          color: AppColors.accent,
+                    const SizedBox(height: 2),
+                    Center(
+                      child: Transform.rotate(
+                        angle: -3 * math.pi / 180,
+                        child: Text(
+                          'Bonjour ${AppStore.moi.prenom}',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontFamily: policeMain,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 26,
+                            height: 1.1,
+                            color: AppColors.accent,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 18),
-                  for (final (p, v) in demandes) ...[
-                    _carteDemande(p, v),
-                    const SizedBox(height: 12),
-                  ],
-                  for (final fil in nonLus) ...[
-                    _carteMessage(fil),
-                    const SizedBox(height: 12),
-                  ],
-                  for (final chat in apresSwend) ...[
-                    _carteApresSwend(chat),
-                    const SizedBox(height: 12),
-                  ],
-                  const SizedBox(height: 4),
-                  prochain != null
-                      ? _cartePlusProche(prochain)
-                      : _carteAucunSwend(),
-                  const SizedBox(height: 18),
-                  FilledButton.icon(
-                    onPressed: () => _ouvrir(const CreerPacteScreen()),
-                    icon: const Icon(Icons.add, size: 20),
-                    label: const Text('Proposer un Swend'),
-                  ),
-                  const SizedBox(height: 22),
-                  const RubriqueCarte('Au menu'),
-                  const SizedBox(height: 6),
-                  _plat(
-                    icone: Icons.favorite_outline,
-                    titre: 'Mes Swends',
-                    pastille: _nombreActionsRequises,
-                    onTap: () =>
-                        _ouvrir(AccueilScreen(onChanged: widget.onChanged)),
-                  ),
-                  _plat(
-                    icone: Icons.chat_bubble_outline,
-                    titre: 'Messages',
-                    pastille: _conversationsNonLues,
-                    onTap: () =>
-                        _ouvrir(MessagesScreen(onChanged: widget.onChanged)),
-                  ),
-                  if (onCompteSurMoi.isNotEmpty) ...[
                     const SizedBox(height: 18),
-                    const RubriqueCarte('ON COMPTE SUR TOI'),
-                    const SizedBox(height: 10),
-                    for (final (p, v) in onCompteSurMoi) ...[
-                      _carteOnCompteSurMoi(p, v),
+                    for (final (p, v) in demandes) ...[
+                      _carteDemande(p, v),
+                      const SizedBox(height: 12),
+                    ],
+                    for (final fil in nonLus) ...[
+                      _carteMessage(fil),
+                      const SizedBox(height: 12),
+                    ],
+                    for (final chat in apresSwend) ...[
+                      _carteApresSwend(chat),
+                      const SizedBox(height: 12),
+                    ],
+                    const SizedBox(height: 4),
+                    prochain != null
+                        ? _cartePlusProche(prochain)
+                        : _carteAucunSwend(),
+                    const SizedBox(height: 18),
+                    FilledButton.icon(
+                      onPressed: () => _ouvrir(const CreerPacteScreen()),
+                      icon: const Icon(Icons.add, size: 20),
+                      label: const Text('Proposer un Swend'),
+                    ),
+                    const SizedBox(height: 22),
+                    const RubriqueCarte('Au menu'),
+                    const SizedBox(height: 6),
+                    _plat(
+                      icone: Icons.favorite_outline,
+                      titre: 'Mes Swends',
+                      pastille: _nombreActionsRequises,
+                      onTap: () =>
+                          _ouvrir(AccueilScreen(onChanged: widget.onChanged)),
+                    ),
+                    _plat(
+                      icone: Icons.chat_bubble_outline,
+                      titre: 'Messages',
+                      pastille: _conversationsNonLues,
+                      onTap: () =>
+                          _ouvrir(MessagesScreen(onChanged: widget.onChanged)),
+                    ),
+                    if (onCompteSurMoi.isNotEmpty) ...[
+                      const SizedBox(height: 18),
+                      const RubriqueCarte('ON COMPTE SUR TOI'),
                       const SizedBox(height: 10),
+                      for (final (p, v) in onCompteSurMoi) ...[
+                        _carteOnCompteSurMoi(p, v),
+                        const SizedBox(height: 10),
+                      ],
                     ],
                   ],
-                  const Spacer(),
-                  const SizedBox(height: 18),
-                  Center(child: _lienProfil()),
-                ],
-              ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 18),
+                  child: Center(child: _lienProfil()),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

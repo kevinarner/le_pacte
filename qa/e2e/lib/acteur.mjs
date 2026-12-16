@@ -132,9 +132,10 @@ export class Acteur {
     await this.page.waitForTimeout(150);
   }
   async accueilCharge() {
-    // Le menu est là ; les données sont chargées quand plus aucune requête
-    // n'est en cours (le nombre « à venir » n'est plus affiché, D-030).
-    await this.attendreTexte('Profil');
+    // L'accueil est là ; ses données sont chargées quand plus aucune requête
+    // n'est en cours (le nombre « à venir » n'est plus affiché, D-030 ;
+    // « Profil », en bas, peut être hors de l'écran sur un accueil chargé).
+    await this.attendreTexte(`Bonjour ${this.compte.prenom}`);
     await this.attendreCalme();
   }
 
