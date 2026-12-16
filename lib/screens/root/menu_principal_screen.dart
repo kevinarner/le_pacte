@@ -289,10 +289,9 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
                         ? _cartePlusProche(prochain)
                         : _carteAucunSwend(),
                     const SizedBox(height: 18),
-                    FilledButton.icon(
+                    FilledButton(
                       onPressed: () => _ouvrir(const CreerPacteScreen()),
-                      icon: const Icon(Icons.add, size: 20),
-                      label: const Text('Proposer un Swend'),
+                      child: const Text('Proposer un Swend'),
                     ),
                     const SizedBox(height: 22),
                     const RubriqueCarte('Au menu'),
@@ -386,7 +385,7 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          '${AppStore.moi.prenom}, à qui dois-tu un repas ?',
+          '${AppStore.moi.prenom}, avec qui veux-tu passer un moment ?',
           textAlign: TextAlign.center,
           style: _styleCarton,
         ),
