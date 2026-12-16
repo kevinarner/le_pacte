@@ -6,6 +6,7 @@ import '../../models/pacte.dart';
 import '../../services/chat_apres_swend_repository.dart';
 import '../../services/pacte_repository.dart';
 import '../../theme/app_theme.dart';
+import '../../utils/date_fr.dart';
 import '../../widgets/carte/elements_carte.dart';
 import '../detail_pacte/chat_apres_swend_screen.dart';
 import '../detail_pacte/chat_screen.dart';
@@ -170,14 +171,28 @@ class _MessagesScreenState extends State<MessagesScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  e.titre,
-                  style: const TextStyle(
-                    fontFamily: policeTitres,
-                    fontSize: 16,
-                    height: 1.2,
-                    color: AppColors.texte,
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        e.titre,
+                        style: const TextStyle(
+                          fontFamily: policeTitres,
+                          fontSize: 16,
+                          height: 1.2,
+                          color: AppColors.texte,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    // Dernière activité : « il y a 2 h », « hier », « 4/10 ».
+                    Text(
+                      formaterDateRelative(e.date),
+                      style: StylesCarte.detail,
+                    ),
+                  ],
                 ),
                 if (e.detail != null) ...[
                   const SizedBox(height: 2),

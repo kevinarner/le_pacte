@@ -95,6 +95,29 @@ String formaterJourMoisChiffres(DateTime instant) {
   return '${d.day}/${d.month.toString().padLeft(2, '0')}';
 }
 
+/// Date relative d'une activité, au jour de Paris : « à l'instant »,
+/// « il y a 5 min », « il y a 2 h » (le jour même), « hier », « lundi »
+/// (moins d'une semaine), sinon « 4/10 ».
+String formaterDateRelative(DateTime instant, {DateTime? maintenant}) {
+  final now = maintenant ?? DateTime.now();
+  final ecart = now.difference(instant);
+  final jourInstant = enParis(instant);
+  final jourNow = enParis(now);
+  final jours = DateTime.utc(jourNow.year, jourNow.month, jourNow.day)
+      .difference(
+        DateTime.utc(jourInstant.year, jourInstant.month, jourInstant.day),
+      )
+      .inDays;
+  if (jours <= 0) {
+    if (ecart.inMinutes < 1) return 'à l’instant';
+    if (ecart.inMinutes < 60) return 'il y a ${ecart.inMinutes} min';
+    return 'il y a ${ecart.inHours} h';
+  }
+  if (jours == 1) return 'hier';
+  if (jours < 7) return joursSemaine[jourInstant.weekday - 1];
+  return formaterJourMoisChiffres(instant);
+}
+
 /// « 17 novembre » (jour de Paris d'un instant)
 String formaterJourEtMois(DateTime instant) {
   final d = enParis(instant);
