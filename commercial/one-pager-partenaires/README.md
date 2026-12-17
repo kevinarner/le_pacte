@@ -33,7 +33,7 @@ const { chromium } = require('playwright');
 })();
 ```
 
-Le bloc `@media print` règle le zoom (`.sheet{zoom:.78}`) pour tenir sur une
+Le bloc `@media print` règle le zoom (`.sheet{zoom:.76}`) pour tenir sur une
 page. À l'impression, l'encart « Fin janvier » a une ombre nette plutôt que
 floue : une ombre floue devient une image grise que certains lecteurs PDF
 affichent en carré gris.
